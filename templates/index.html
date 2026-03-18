@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <p><a href="/animate">RSSI 애니메이션 보기</a></p>
+    <meta charset="UTF-8">
+    <title>BLE RSSI 특징 비교 대시보드</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: #f7f8fa;
+            color: #222;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background: #eef2f7;
+        }
+        .acc {
+            font-weight: bold;
+            color: #1d4ed8;
+        }
+        .sub {
+            color: #555;
+            font-size: 14px;
+        }
+        ul {
+            margin-top: 8px;
+            margin-bottom: 8px;
+            padding-left: 22px;
+        }
+        li {
+            margin-bottom: 6px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>화면 설명</h2>
+
+        <p><strong>raw_rssi</strong>: 원본 RSSI 데이터입니다. 스마트폰이 받은 신호 세기를 거의 그대로 사용합니다.</p>
+        <p><strong>filtered_rssi</strong>: 원본 RSSI에 필터를 적용한 데이터입니다. 신호 흔들림을 줄여서 더 안정적인 경향을 볼 수 있습니다.</p>
+
+        <hr style="margin: 16px 0; border: none; border-top: 1px solid #ddd;">
+
+        <p><strong>rssi_engineered</strong>: RSSI 값으로부터 만든 파생 특징 묶음입니다.</p>
+        <ul>
+            <li><strong>rssiOne, rssiTwo</strong>: 두 스마트폰 또는 두 수신 경로에서 측정한 RSSI 값</li>
+            <li><strong>rssi_mean</strong>: 두 RSSI의 평균</li>
+            <li><strong>rssi_diff</strong>: 두 RSSI의 차이</li>
+            <li><strong>rssi_abs_diff</strong>: RSSI 차이의 절댓값</li>
+            <li><strong>rssi_max</strong>: 두 RSSI 중 더 큰 값</li>
+            <li><strong>rssi_min</strong>: 두 RSSI 중 더 작은 값</li>
+            <li><strong>both_strong</strong>: 두 RSSI가 모두 충분히 강한지 여부</li>
+            <li><strong>both_weak</strong>: 두 RSSI가 모두 약한지 여부</li>
+        </ul>
+
+        <p><strong>rssi_engineered_plus_time</strong>: 위 RSSI 특징에 시간 정보까지 추가한 버전입니다.</p>
+        <ul>
+            <li><strong>elapsed_sec</strong>: 첫 측정 이후 몇 초가 지났는지</li>
+            <li><strong>hour, minute, second</strong>: 측정 시각의 시, 분, 초</li>
+        </ul>
+
+        <hr style="margin: 16px 0; border: none; border-top: 1px solid #ddd;">
+
+        <p><strong>Logistic Regression</strong>: 선형 경계를 이용해 클래스를 분류하는 모델입니다. 해석이 비교적 쉽고, 확률 출력이 자연스럽습니다.</p>
+        <p><strong>Random Forest</strong>: 여러 개의 결정트리를 합쳐서 예측하는 모델입니다. 비선형 패턴을 잡는 데 유리합니다.</p>
+
+        <hr style="margin: 16px 0; border: none; border-top: 1px solid #ddd;">
+
+        <ul>
+            <li><strong>Accuracy</strong>: 전체 샘플 중 맞춘 비율</li>
+            <li><strong>Macro F1</strong>: 각 클래스를 동일한 중요도로 보고 평균 낸 F1 점수</li>
+            <li><strong>Weighted F1</strong>: 클래스 개수를 반영해서 평균 낸 F1 점수</li>
+        </ul>
+
+        <p>
+            이 프로젝트에서는 <strong>INSIDE</strong>, <strong>IN_VESTIBULE</strong>, <strong>OUTSIDE</strong>
+            세 상태를 RSSI 값으로 분류합니다.
+        </p>
+    </div>
+    <div class="card">
+        <h1>BLE RSSI 특징 비교 대시보드</h1>
+        <p>
+            원본 RSSI와 필터링된 RSSI를 비교하고, RSSI 기반 파생 특징과 시간 특징이
+            실내 상태 분류 성능에 어떤 영향을 주는지 확인합니다.
+        </p>
+    </div>
+
+    {% for dataset_name, info in dashboard.dataset_info.items() %}
+    <div class="card">
+        <h2>{{ dataset_name }}</h2>
+        <p>총 데이터 수: <strong>{{ info.rows }}</strong></p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Feature Set</th>
+                    <th>Model</th>
+                    <th>Accuracy</th>
+                    <th>Macro F1</th>
+                    <th>Weighted F1</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for feature_name, feature_info in dashboard.results[dataset_name].items() %}
+                    {% for model_name, result in feature_info.models.items() %}
+                    <tr>
+                        <td>
+                            {{ feature_name }}
+                            <div class="sub">{{ feature_info.feature_columns | join(', ') }}</div>
+                        </td>
+                        <td>{{ model_name }}</td>
+                        <td class="acc">{{ result.accuracy }}</td>
+                        <td>{{ "%.4f"|format(result.report["macro avg"]["f1-score"]) }}</td>
+                        <td>{{ "%.4f"|format(result.report["weighted avg"]["f1-score"]) }}</td>
+                    </tr>
+                    {% endfor %}
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endfor %}
+</body>
+</html>

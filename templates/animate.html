@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>BLE RSSI 애니메이션</title>
+    <div class="card">
+    <h2>애니메이션 설명</h2>
+        <ul>
+            <li><strong>x축(rssiOne)</strong>: 첫 번째 RSSI 값</li>
+            <li><strong>y축(rssiTwo)</strong>: 두 번째 RSSI 값</li>
+            <li><strong>점의 색</strong>: 실제 클래스</li>
+            <li><strong>검은색 강조 점</strong>: 현재 보고 있는 샘플</li>
+            <li><strong>실제 클래스</strong>: 데이터에 기록된 정답</li>
+            <li><strong>예측 클래스</strong>: 모델이 판단한 결과</li>
+            <li><strong>예측 확률</strong>: 각 클래스일 가능성을 모델이 얼마나 높게 보는지</li>
+        </ul>
+        <p>
+            점이 어느 영역에 몰리는지, 그리고 경계 구간에서 모델이 어떤 클래스를
+            헷갈리는지 시각적으로 확인할 수 있습니다.
+        </p>
+    </div>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background: #f7f8fa;
+            color: #222;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .topbar {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+        button {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 10px;
+            background: #1d4ed8;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            opacity: 0.9;
+        }
+        .layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+        canvas {
+            width: 100%;
+            max-width: 900px;
+            height: 560px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            background: #fff;
+        }
+        .info-row {
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+        .label-box {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            color: white;
+        }
+        .prob-block {
+            margin-bottom: 16px;
+        }
+        .prob-label {
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+        .prob-bar-bg {
+            width: 100%;
+            height: 22px;
+            background: #e5e7eb;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .prob-bar-fill {
+            height: 100%;
+            width: 0%;
+            transition: width 0.25s ease;
+        }
+        .legend {
+            display: flex;
+            gap: 16px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .legend-color {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+        }
+        a {
+            color: #1d4ed8;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>BLE RSSI 상태 분류 애니메이션</h1>
+        <p>filtered_rssi + Logistic Regression + RSSI engineered feature 기준입니다.</p>
+        <p><a href="/">대시보드로 돌아가기</a></p>
+    </div>
+
+    <div class="card">
+        <div class="topbar">
+            <button id="playBtn">재생</button>
+            <button id="pauseBtn">일시정지</button>
+            <label>
+                속도:
+                <input type="range" id="speedRange" min="100" max="1500" value="500" step="100">
+                <span id="speedValue">500ms</span>
+            </label>
+            <span id="stepInfo">0 / 0</span>
+        </div>
+
+        <div class="layout">
+            <div>
+                <canvas id="scatterCanvas" width="900" height="560"></canvas>
+                <div class="legend">
+                    <div class="legend-item">
+                        <span class="legend-color" style="background:#2563eb;"></span>
+                        <span>INSIDE</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background:#f59e0b;"></span>
+                        <span>IN_VESTIBULE</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background:#ef4444;"></span>
+                        <span>OUTSIDE</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background:#111827;"></span>
+                        <span>현재 샘플</span>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="card" style="box-shadow:none; border:1px solid #eee;">
+                    <h2>현재 샘플</h2>
+                    <div class="info-row">rssiOne: <strong id="rssiOneValue">-</strong></div>
+                    <div class="info-row">rssiTwo: <strong id="rssiTwoValue">-</strong></div>
+                    <div class="info-row">
+                        실제 클래스:
+                        <span id="actualValue" class="label-box">-</span>
+                    </div>
+                    <div class="info-row">
+                        예측 클래스:
+                        <span id="predValue" class="label-box">-</span>
+                    </div>
+                </div>
+
+                <div class="card" style="box-shadow:none; border:1px solid #eee;">
+                    <h2>예측 확률</h2>
+                    <div id="probabilityContainer"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card">
+        <h2>현재 해석</h2>
+        <p>
+            현재 결과에서는 <strong>filtered_rssi + Logistic Regression</strong> 조합이 가장 안정적으로 보입니다.
+            즉, 원본 RSSI보다 필터링된 RSSI가 더 유용했고, 현재 데이터에서는 복잡한 모델보다
+            선형 모델이 더 잘 맞는 경향을 보였습니다.
+        </p>
+    </div>
+
+    <script>
+        const canvas = document.getElementById("scatterCanvas");
+        const ctx = canvas.getContext("2d");
+
+        const playBtn = document.getElementById("playBtn");
+        const pauseBtn = document.getElementById("pauseBtn");
+        const speedRange = document.getElementById("speedRange");
+        const speedValue = document.getElementById("speedValue");
+        const stepInfo = document.getElementById("stepInfo");
+
+        const rssiOneValue = document.getElementById("rssiOneValue");
+        const rssiTwoValue = document.getElementById("rssiTwoValue");
+        const actualValue = document.getElementById("actualValue");
+        const predValue = document.getElementById("predValue");
+        const probabilityContainer = document.getElementById("probabilityContainer");
+
+        const classColors = {
+            "INSIDE": "#2563eb",
+            "IN_VESTIBULE": "#f59e0b",
+            "OUTSIDE": "#ef4444"
+        };
+
+        let payload = null;
+        let currentIndex = 0;
+        let timer = null;
+
+        function mapX(x) {
+            const padding = 60;
+            const w = canvas.width - padding * 2;
+            return padding + ((x - payload.x_min) / (payload.x_max - payload.x_min)) * w;
+        }
+
+        function mapY(y) {
+            const padding = 60;
+            const h = canvas.height - padding * 2;
+            return canvas.height - padding - ((y - payload.y_min) / (payload.y_max - payload.y_min)) * h;
+        }
+
+        function drawAxes() {
+            const padding = 60;
+
+            ctx.strokeStyle = "#666";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(padding, canvas.height - padding);
+            ctx.lineTo(canvas.width - padding, canvas.height - padding);
+            ctx.moveTo(padding, padding);
+            ctx.lineTo(padding, canvas.height - padding);
+            ctx.stroke();
+
+            ctx.fillStyle = "#222";
+            ctx.font = "14px Arial";
+            ctx.fillText("rssiOne", canvas.width / 2 - 20, canvas.height - 20);
+            ctx.save();
+            ctx.translate(20, canvas.height / 2 + 20);
+            ctx.rotate(-Math.PI / 2);
+            ctx.fillText("rssiTwo", 0, 0);
+            ctx.restore();
+        }
+
+        function drawPoints() {
+            payload.points.forEach((p, idx) => {
+                const x = mapX(p.rssiOne);
+                const y = mapY(p.rssiTwo);
+
+                ctx.beginPath();
+                ctx.fillStyle = classColors[p.actual] || "#999";
+                ctx.globalAlpha = 0.35;
+                ctx.arc(x, y, 5, 0, Math.PI * 2);
+                ctx.fill();
+
+                if (idx === currentIndex) {
+                    ctx.globalAlpha = 1.0;
+                    ctx.beginPath();
+                    ctx.fillStyle = "#111827";
+                    ctx.arc(x, y, 10, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.beginPath();
+                    ctx.strokeStyle = "#111827";
+                    ctx.lineWidth = 2;
+                    ctx.arc(x, y, 14, 0, Math.PI * 2);
+                    ctx.stroke();
+                }
+            });
+
+            ctx.globalAlpha = 1.0;
+        }
+
+        function drawScene() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            drawAxes();
+            drawPoints();
+        }
+
+        function setLabelStyle(el, clsName) {
+            el.textContent = clsName;
+            el.style.background = classColors[clsName] || "#6b7280";
+        }
+
+        function renderProbabilities(point) {
+            probabilityContainer.innerHTML = "";
+
+            Object.entries(point.probabilities).forEach(([cls, prob]) => {
+                const block = document.createElement("div");
+                block.className = "prob-block";
+
+                const label = document.createElement("div");
+                label.className = "prob-label";
+                label.textContent = `${cls}: ${(prob * 100).toFixed(1)}%`;
+
+                const barBg = document.createElement("div");
+                barBg.className = "prob-bar-bg";
+
+                const barFill = document.createElement("div");
+                barFill.className = "prob-bar-fill";
+                barFill.style.background = classColors[cls] || "#999";
+                barFill.style.width = `${prob * 100}%`;
+
+                barBg.appendChild(barFill);
+                block.appendChild(label);
+                block.appendChild(barBg);
+                probabilityContainer.appendChild(block);
+            });
+        }
+
+        function updateInfo() {
+            const point = payload.points[currentIndex];
+
+            rssiOneValue.textContent = point.rssiOne.toFixed(1);
+            rssiTwoValue.textContent = point.rssiTwo.toFixed(1);
+            setLabelStyle(actualValue, point.actual);
+            setLabelStyle(predValue, point.pred);
+            renderProbabilities(point);
+
+            stepInfo.textContent = `${currentIndex + 1} / ${payload.points.length}`;
+            drawScene();
+        }
+
+        function nextFrame() {
+            currentIndex = (currentIndex + 1) % payload.points.length;
+            updateInfo();
+        }
+
+        function play() {
+            pause();
+            timer = setInterval(nextFrame, Number(speedRange.value));
+        }
+
+        function pause() {
+            if (timer) {
+                clearInterval(timer);
+                timer = null;
+            }
+        }
+
+        speedRange.addEventListener("input", () => {
+            speedValue.textContent = `${speedRange.value}ms`;
+            if (timer) {
+                play();
+            }
+        });
+
+        playBtn.addEventListener("click", play);
+        pauseBtn.addEventListener("click", pause);
+
+        fetch("/api/animate-data")
+            .then(res => res.json())
+            .then(data => {
+                payload = data;
+                currentIndex = 0;
+                updateInfo();
+            });
+    </script>
+</body>
+</html>
