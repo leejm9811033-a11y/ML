@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>최종 결과 요약</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 32px auto;
+            padding: 0 20px 40px;
+        }
+
+        .topbar {
+            background: white;
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+        }
+
+        .topbar h1 {
+            margin: 0 0 8px;
+        }
+
+        .topbar p {
+            margin: 0;
+            color: #4b5563;
+            line-height: 1.6;
+        }
+
+        .nav {
+            margin-top: 14px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav a {
+            text-decoration: none;
+            background: #2563eb;
+            color: white;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .summary-card,
+        .img-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+        }
+
+        .summary-card {
+            margin-bottom: 20px;
+        }
+
+        .summary-card h2 {
+            margin-top: 0;
+            margin-bottom: 12px;
+        }
+
+        .summary-box {
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 16px;
+            white-space: pre-wrap;
+            line-height: 1.7;
+            color: #374151;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+            gap: 20px;
+        }
+
+        .img-card h3 {
+            margin-top: 0;
+            margin-bottom: 14px;
+            font-size: 18px;
+        }
+
+        .img-card img {
+            width: 100%;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+            background: white;
+        }
+
+        .caption {
+            margin-top: 10px;
+            color: #6b7280;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="topbar">
+            <h1>최종 결과 요약 페이지</h1>
+            <p>
+                모델 비교, 전처리 효과, 클래스별 성능, confusion matrix를 한 페이지에서 확인할 수 있도록 정리했습니다.
+            </p>
+            <div class="nav">
+                <a href="{{ url_for('home') }}">메인</a>
+                <a href="{{ url_for('dashboard') }}" target="_blank">오차 대시보드</a>
+                <a href="{{ url_for('animate') }}" target="_blank">RSSI 애니메이션</a>
+                <a href="{{ url_for('zone_graph') }}" target="_blank">구간 그래프</a>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <h2>텍스트 요약</h2>
+            <div class="summary-box">{{ summary_text }}</div>
+        </div>
+
+        <div class="grid">
+            {% for image_file in image_files %}
+            <div class="img-card">
+                <h3>{{ image_titles[image_file] }}</h3>
+                <img src="{{ url_for('results_file', filename=image_file) }}" alt="{{ image_titles[image_file] }}">
+                <div class="caption">
+                    {{ image_titles[image_file] }} 결과를 시각적으로 정리한 그림입니다.
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

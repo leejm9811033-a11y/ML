@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>최종 결과 요약</title>
+    <style>
+        :root {
+            --bg: #f5f7fb;
+            --card: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --line: #e5e7eb;
+            --blue: #2563eb;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+        .container {
+            max-width: 1180px;
+            margin: 32px auto;
+            padding: 0 20px 40px;
+        }
+        .topbar, .summary-card, .img-card, .metric-card {
+            background: var(--card);
+            border-radius: 18px;
+            box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+        }
+        .topbar {
+            padding: 24px 26px;
+            margin-bottom: 20px;
+        }
+        .topbar h1 { margin: 0 0 8px; }
+        .topbar p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.7;
+            max-width: 860px;
+        }
+        .nav {
+            margin-top: 16px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .nav a {
+            text-decoration: none;
+            background: var(--blue);
+            color: white;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .metric-card {
+            padding: 18px;
+        }
+        .metric-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+        .metric-value {
+            font-size: 24px;
+            font-weight: 700;
+        }
+        .metric-sub {
+            margin-top: 6px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+        .summary-card {
+            padding: 22px;
+            margin-bottom: 20px;
+        }
+        .summary-card h2 { margin-top: 0; margin-bottom: 12px; }
+        .summary-box {
+            background: #f8fafc;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 16px;
+            white-space: pre-wrap;
+            line-height: 1.8;
+            color: #374151;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+            gap: 20px;
+        }
+        .img-card { padding: 20px; }
+        .img-card h3 {
+            margin-top: 0;
+            margin-bottom: 14px;
+            font-size: 18px;
+        }
+        .img-card img {
+            width: 100%;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: white;
+        }
+        .caption {
+            margin-top: 10px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="topbar">
+            <h1>최종 결과 요약 페이지</h1>
+            <p>
+                모델 비교, 전처리 효과, 클래스별 성능, confusion matrix를 한 페이지에서 확인할 수 있도록 정리했습니다.
+                텍스트 요약과 핵심 지표를 먼저 보고, 아래 그래프로 세부 결과를 확인하면 됩니다.
+            </p>
+            <div class="nav">
+                <a href="{{ url_for('home') }}">메인</a>
+                <a href="{{ url_for('dashboard') }}" target="_blank">오차 대시보드</a>
+                <a href="{{ url_for('animate') }}" target="_blank">RSSI 애니메이션</a>
+                <a href="{{ url_for('zone_graph') }}" target="_blank">구간 그래프</a>
+            </div>
+        </div>
+
+        <div class="metrics">
+            <div class="metric-card">
+                <div class="metric-label">Final Model</div>
+                <div class="metric-value">{{ metrics.model_name }}</div>
+                <div class="metric-sub">최종 모델</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Dataset</div>
+                <div class="metric-value">{{ metrics.dataset }}</div>
+                <div class="metric-sub">최종 평가 데이터</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">CV Macro F1</div>
+                <div class="metric-value">{{ metrics.cv_macro_f1 }}</div>
+                <div class="metric-sub">교차검증 기준</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Hold-out Accuracy</div>
+                <div class="metric-value">{{ metrics.accuracy }}</div>
+                <div class="metric-sub">최종 테스트 정확도</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Hold-out Macro F1</div>
+                <div class="metric-value">{{ metrics.macro_f1 }}</div>
+                <div class="metric-sub">균형 성능 지표</div>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <h2>텍스트 요약</h2>
+            <div class="summary-box">{{ summary_text }}</div>
+        </div>
+
+        <div class="grid">
+            {% for image_file in image_files %}
+            <div class="img-card">
+                <h3>{{ image_titles[image_file] }}</h3>
+                <img src="{{ url_for('results_file', filename=image_file) }}" alt="{{ image_titles[image_file] }}">
+                <div class="caption">{{ image_captions[image_file] }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

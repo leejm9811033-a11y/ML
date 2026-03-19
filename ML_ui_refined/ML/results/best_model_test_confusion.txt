@@ -1,0 +1,46 @@
+	INSIDE	IN_VESTIBULE	OUTSIDE
+INSIDE	438	98	97
+IN_VESTIBULE	70	485	130
+OUTSIDE	58	52	569
+
+
+
+
+이걸 비율로 보면:
+
+INSIDE: 633개 중 438개 정답 → 69.2%
+
+IN_VESTIBULE: 685개 중 485개 정답 → 70.8%
+
+OUTSIDE: 679개 중 569개 정답 → 83.8%
+
+
+
+
+
+가장 먼저 보이는 건 이거야.
+
+1. OUTSIDE는 가장 잘 맞춘다.
+실제 OUTSIDE 679개 중 569개를 맞췄어.
+즉, 바깥 구간은 RSSI 패턴이 비교적 분명해서 모델이 잘 구분하고 있다는 뜻이야.
+
+2. INSIDE와 IN_VESTIBULE는 상대적으로 더 헷갈린다.
+특히:
+실제 INSIDE를 IN_VESTIBULE로 잘못 예측: 98개
+실제 INSIDE를 OUTSIDE로 잘못 예측: 97개
+INSIDE는 오답이 거의 반반으로 퍼져 있어.
+즉, INSIDE라고 확실히 못 박지 못하는 샘플들이 꽤 있다는 뜻이야.
+
+3. IN_VESTIBULE는 OUTSIDE 쪽으로 더 자주 밀린다.
+실제 IN_VESTIBULE → OUTSIDE: 130개
+실제 IN_VESTIBULE → INSIDE: 70개
+
+
+
+한 줄 요약
+
+이 모델은:
+OUTSIDE는 잘 잡고
+INSIDE는 다소 퍼져서 헷갈리며
+IN_VESTIBULE는 OUTSIDE 쪽으로 오분류되는 경향이 있다
+

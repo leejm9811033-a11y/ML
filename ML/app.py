@@ -1,7 +1,7 @@
 from pathlib import Path
 
 import pandas as pd
-from flask import Flask, jsonify, redirect, render_template, url_for
+from flask import Flask, jsonify, redirect, render_template, send_from_directory, url_for
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
@@ -40,6 +40,38 @@ def animate():
 @app.route("/zone-graph")
 def zone_graph():
     return render_template("zone_graph.html")
+
+
+@app.route("/results-file/<path:filename>")
+def results_file(filename):
+    return send_from_directory(RESULT_DIR, filename)
+
+
+@app.route("/results-overview")
+def results_overview():
+    summary_path = RESULT_DIR / "best_model_summary.txt"
+    summary_text = summary_path.read_text(encoding="utf-8") if summary_path.exists() else "요약 파일이 없습니다."
+
+    image_files = [
+        "filtered_model_comparison.png",
+        "raw_vs_filtered_macro_f1.png",
+        "classwise_recall.png",
+        "confusion_matrix_heatmap.png",
+    ]
+
+    image_titles = {
+        "filtered_model_comparison.png": "Filtered RSSI 모델 비교",
+        "raw_vs_filtered_macro_f1.png": "Raw vs Filtered Macro F1 비교",
+        "classwise_recall.png": "클래스별 Recall",
+        "confusion_matrix_heatmap.png": "Confusion Matrix",
+    }
+
+    return render_template(
+        "results_overview.html",
+        summary_text=summary_text,
+        image_files=image_files,
+        image_titles=image_titles,
+    )
 
 
 @app.route("/api/zone-summary")
