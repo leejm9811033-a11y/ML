@@ -1,0 +1,4 @@
+﻿zone,support,correct,incorrect,zone_recall,most_confused_with,most_confused_count
+INSIDE,633,445,188,0.703,IN_VESTIBULE,103
+IN_VESTIBULE,685,486,199,0.7095,OUTSIDE,118
+OUTSIDE,679,550,129,0.81,INSIDE,72

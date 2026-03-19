@@ -1,142 +1,123 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <p><a href="/animate">RSSI 애니메이션 보기</a></p>
     <meta charset="UTF-8">
-    <title>BLE RSSI 특징 비교 대시보드</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML 프로젝트 메인</title>
     <style>
         body {
             font-family: Arial, sans-serif;
-            margin: 40px;
-            background: #f7f8fa;
-            color: #222;
+            background: #f7f9fc;
+            margin: 0;
+            padding: 0;
         }
-        .card {
+
+        .container {
+            max-width: 980px;
+            margin: 60px auto;
+            padding: 24px;
             background: white;
-            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            margin-top: 0;
+            color: #1f2937;
+        }
+
+        p {
+            color: #4b5563;
+            line-height: 1.7;
+        }
+
+        .btn-group {
+            margin-top: 24px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 18px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-green {
+            background: #059669;
+            color: white;
+        }
+
+        .btn-orange {
+            background: #ea580c;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #e5e7eb;
+            color: #111827;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+        }
+
+        .note {
+            margin-top: 24px;
+            padding: 14px 16px;
             border-radius: 12px;
-            margin-bottom: 24px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            background: #f3f4f6;
+            color: #374151;
         }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            background: white;
-            margin-top: 10px;
-        }
-        th, td {
-            border: 1px solid #ddd;
-            padding: 10px;
-            text-align: center;
-        }
-        th {
+
+        code {
             background: #eef2f7;
-        }
-        .acc {
-            font-weight: bold;
-            color: #1d4ed8;
-        }
-        .sub {
-            color: #555;
-            font-size: 14px;
-        }
-        ul {
-            margin-top: 8px;
-            margin-bottom: 8px;
-            padding-left: 22px;
-        }
-        li {
-            margin-bottom: 6px;
-            line-height: 1.5;
+            padding: 2px 6px;
+            border-radius: 6px;
         }
     </style>
 </head>
 <body>
-    <div class="card">
-        <h2>화면 설명</h2>
-
-        <p><strong>raw_rssi</strong>: 원본 RSSI 데이터입니다. 스마트폰이 받은 신호 세기를 거의 그대로 사용합니다.</p>
-        <p><strong>filtered_rssi</strong>: 원본 RSSI에 필터를 적용한 데이터입니다. 신호 흔들림을 줄여서 더 안정적인 경향을 볼 수 있습니다.</p>
-
-        <hr style="margin: 16px 0; border: none; border-top: 1px solid #ddd;">
-
-        <p><strong>rssi_engineered</strong>: RSSI 값으로부터 만든 파생 특징 묶음입니다.</p>
-        <ul>
-            <li><strong>rssiOne, rssiTwo</strong>: 두 스마트폰 또는 두 수신 경로에서 측정한 RSSI 값</li>
-            <li><strong>rssi_mean</strong>: 두 RSSI의 평균</li>
-            <li><strong>rssi_diff</strong>: 두 RSSI의 차이</li>
-            <li><strong>rssi_abs_diff</strong>: RSSI 차이의 절댓값</li>
-            <li><strong>rssi_max</strong>: 두 RSSI 중 더 큰 값</li>
-            <li><strong>rssi_min</strong>: 두 RSSI 중 더 작은 값</li>
-            <li><strong>both_strong</strong>: 두 RSSI가 모두 충분히 강한지 여부</li>
-            <li><strong>both_weak</strong>: 두 RSSI가 모두 약한지 여부</li>
-        </ul>
-
-        <p><strong>rssi_engineered_plus_time</strong>: 위 RSSI 특징에 시간 정보까지 추가한 버전입니다.</p>
-        <ul>
-            <li><strong>elapsed_sec</strong>: 첫 측정 이후 몇 초가 지났는지</li>
-            <li><strong>hour, minute, second</strong>: 측정 시각의 시, 분, 초</li>
-        </ul>
-
-        <hr style="margin: 16px 0; border: none; border-top: 1px solid #ddd;">
-
-        <p><strong>Logistic Regression</strong>: 선형 경계를 이용해 클래스를 분류하는 모델입니다. 해석이 비교적 쉽고, 확률 출력이 자연스럽습니다.</p>
-        <p><strong>Random Forest</strong>: 여러 개의 결정트리를 합쳐서 예측하는 모델입니다. 비선형 패턴을 잡는 데 유리합니다.</p>
-
-        <hr style="margin: 16px 0; border: none; border-top: 1px solid #ddd;">
-
-        <ul>
-            <li><strong>Accuracy</strong>: 전체 샘플 중 맞춘 비율</li>
-            <li><strong>Macro F1</strong>: 각 클래스를 동일한 중요도로 보고 평균 낸 F1 점수</li>
-            <li><strong>Weighted F1</strong>: 클래스 개수를 반영해서 평균 낸 F1 점수</li>
-        </ul>
+    <div class="container">
+        <h1>ML 프로젝트 메인 페이지</h1>
 
         <p>
-            이 프로젝트에서는 <strong>INSIDE</strong>, <strong>IN_VESTIBULE</strong>, <strong>OUTSIDE</strong>
-            세 상태를 RSSI 값으로 분류합니다.
+            현재 프로젝트에서 확인할 수 있는 화면을 여기서 바로 열 수 있도록 연결했습니다.
         </p>
-    </div>
-    <div class="card">
-        <h1>BLE RSSI 특징 비교 대시보드</h1>
-        <p>
-            원본 RSSI와 필터링된 RSSI를 비교하고, RSSI 기반 파생 특징과 시간 특징이
-            실내 상태 분류 성능에 어떤 영향을 주는지 확인합니다.
-        </p>
-    </div>
 
-    {% for dataset_name, info in dashboard.dataset_info.items() %}
-    <div class="card">
-        <h2>{{ dataset_name }}</h2>
-        <p>총 데이터 수: <strong>{{ info.rows }}</strong></p>
+        <div class="btn-group">
+            <a class="btn btn-primary" href="{{ url_for('dashboard') }}" target="_blank">
+                오차 대시보드 열기
+            </a>
 
-        <table>
-            <thead>
-                <tr>
-                    <th>Feature Set</th>
-                    <th>Model</th>
-                    <th>Accuracy</th>
-                    <th>Macro F1</th>
-                    <th>Weighted F1</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for feature_name, feature_info in dashboard.results[dataset_name].items() %}
-                    {% for model_name, result in feature_info.models.items() %}
-                    <tr>
-                        <td>
-                            {{ feature_name }}
-                            <div class="sub">{{ feature_info.feature_columns | join(', ') }}</div>
-                        </td>
-                        <td>{{ model_name }}</td>
-                        <td class="acc">{{ result.accuracy }}</td>
-                        <td>{{ "%.4f"|format(result.report["macro avg"]["f1-score"]) }}</td>
-                        <td>{{ "%.4f"|format(result.report["weighted avg"]["f1-score"]) }}</td>
-                    </tr>
-                    {% endfor %}
-                {% endfor %}
-            </tbody>
-        </table>
+            <a class="btn btn-green" href="{{ url_for('animate') }}" target="_blank">
+                RSSI 애니메이션 열기
+            </a>
+
+            <a class="btn btn-orange" href="{{ url_for('zone_graph') }}" target="_blank">
+                구간 성능 그래프 열기
+            </a>
+
+            <a class="btn btn-secondary" href="/">
+                새로고침
+            </a>
+        </div>
+
+        <div class="note">
+            현재 프로젝트에는 <strong>실제 거리(distance) 기반 오차 데이터</strong>가 없어서,
+            지금 만들 수 있는 그래프는 “거리당 오차”가 아니라
+            <strong>구간별 성능 그래프</strong>입니다.
+        </div>
     </div>
-    {% endfor %}
 </body>
 </html>

@@ -3,22 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <title>BLE RSSI 애니메이션</title>
-    <div class="card">
-    <h2>애니메이션 설명</h2>
-        <ul>
-            <li><strong>x축(rssiOne)</strong>: 첫 번째 RSSI 값</li>
-            <li><strong>y축(rssiTwo)</strong>: 두 번째 RSSI 값</li>
-            <li><strong>점의 색</strong>: 실제 클래스</li>
-            <li><strong>검은색 강조 점</strong>: 현재 보고 있는 샘플</li>
-            <li><strong>실제 클래스</strong>: 데이터에 기록된 정답</li>
-            <li><strong>예측 클래스</strong>: 모델이 판단한 결과</li>
-            <li><strong>예측 확률</strong>: 각 클래스일 가능성을 모델이 얼마나 높게 보는지</li>
-        </ul>
-        <p>
-            점이 어느 영역에 몰리는지, 그리고 경계 구간에서 모델이 어떤 클래스를
-            헷갈리는지 시각적으로 확인할 수 있습니다.
-        </p>
-    </div>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -51,6 +35,9 @@
         button:hover {
             opacity: 0.9;
         }
+        input[type="range"] {
+            width: 220px;
+        }
         .layout {
             display: grid;
             grid-template-columns: 2fr 1fr;
@@ -58,11 +45,11 @@
         }
         canvas {
             width: 100%;
-            max-width: 900px;
             height: 560px;
             border: 1px solid #ddd;
             border-radius: 12px;
             background: #fff;
+            display: block;
         }
         .info-row {
             margin-bottom: 12px;
@@ -121,73 +108,72 @@
     <div class="card">
         <h1>BLE RSSI 상태 분류 애니메이션</h1>
         <p>filtered_rssi + Logistic Regression + RSSI engineered feature 기준입니다.</p>
-        <p><a href="/">대시보드로 돌아가기</a></p>
+        <p><a href="/">메인으로 돌아가기</a></p>
+    </div>
+
+    <div class="card">
+        <h2>애니메이션 설명</h2>
+        <ul>
+            <li><strong>x축(rssiOne)</strong>: 첫 번째 RSSI 값</li>
+            <li><strong>y축(rssiTwo)</strong>: 두 번째 RSSI 값</li>
+            <li><strong>점의 색</strong>: 실제 클래스</li>
+            <li><strong>검은색 강조 점</strong>: 현재 보고 있는 샘플</li>
+            <li><strong>실제 클래스</strong>: 데이터에 기록된 정답</li>
+            <li><strong>예측 클래스</strong>: 모델이 판단한 결과</li>
+            <li><strong>예측 확률</strong>: 각 클래스일 가능성을 모델이 얼마나 높게 보는지</li>
+        </ul>
     </div>
 
     <div class="card">
         <div class="topbar">
             <button id="playBtn">재생</button>
             <button id="pauseBtn">일시정지</button>
-            <label>
-                속도:
-                <input type="range" id="speedRange" min="100" max="1500" value="500" step="100">
-                <span id="speedValue">500ms</span>
-            </label>
-            <span id="stepInfo">0 / 0</span>
-        </div>
-
-        <div class="layout">
-            <div>
-                <canvas id="scatterCanvas" width="900" height="560"></canvas>
-                <div class="legend">
-                    <div class="legend-item">
-                        <span class="legend-color" style="background:#2563eb;"></span>
-                        <span>INSIDE</span>
-                    </div>
-                    <div class="legend-item">
-                        <span class="legend-color" style="background:#f59e0b;"></span>
-                        <span>IN_VESTIBULE</span>
-                    </div>
-                    <div class="legend-item">
-                        <span class="legend-color" style="background:#ef4444;"></span>
-                        <span>OUTSIDE</span>
-                    </div>
-                    <div class="legend-item">
-                        <span class="legend-color" style="background:#111827;"></span>
-                        <span>현재 샘플</span>
-                    </div>
-                </div>
-            </div>
-
-            <div>
-                <div class="card" style="box-shadow:none; border:1px solid #eee;">
-                    <h2>현재 샘플</h2>
-                    <div class="info-row">rssiOne: <strong id="rssiOneValue">-</strong></div>
-                    <div class="info-row">rssiTwo: <strong id="rssiTwoValue">-</strong></div>
-                    <div class="info-row">
-                        실제 클래스:
-                        <span id="actualValue" class="label-box">-</span>
-                    </div>
-                    <div class="info-row">
-                        예측 클래스:
-                        <span id="predValue" class="label-box">-</span>
-                    </div>
-                </div>
-
-                <div class="card" style="box-shadow:none; border:1px solid #eee;">
-                    <h2>예측 확률</h2>
-                    <div id="probabilityContainer"></div>
-                </div>
-            </div>
+            <label for="speedRange">속도</label>
+            <input type="range" id="speedRange" min="100" max="1500" step="100" value="500">
+            <span id="speedValue">500ms</span>
+            <strong>Step: <span id="stepInfo">0 / 0</span></strong>
         </div>
     </div>
-    <div class="card">
-        <h2>현재 해석</h2>
-        <p>
-            현재 결과에서는 <strong>filtered_rssi + Logistic Regression</strong> 조합이 가장 안정적으로 보입니다.
-            즉, 원본 RSSI보다 필터링된 RSSI가 더 유용했고, 현재 데이터에서는 복잡한 모델보다
-            선형 모델이 더 잘 맞는 경향을 보였습니다.
-        </p>
+
+    <div class="layout">
+        <div class="card">
+            <canvas id="scatterCanvas" width="900" height="560"></canvas>
+            <div class="legend">
+                <div class="legend-item">
+                    <span class="legend-color" style="background:#2563eb;"></span>
+                    <span>INSIDE</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background:#f59e0b;"></span>
+                    <span>IN_VESTIBULE</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background:#ef4444;"></span>
+                    <span>OUTSIDE</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background:#111827;"></span>
+                    <span>현재 샘플</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>현재 샘플 정보</h2>
+            <div class="info-row">rssiOne: <strong id="rssiOneValue">-</strong></div>
+            <div class="info-row">rssiTwo: <strong id="rssiTwoValue">-</strong></div>
+            <div class="info-row">
+                실제 클래스:
+                <span id="actualValue" class="label-box" style="background:#6b7280;">-</span>
+            </div>
+            <div class="info-row">
+                예측 클래스:
+                <span id="predValue" class="label-box" style="background:#6b7280;">-</span>
+            </div>
+
+            <h3>예측 확률</h3>
+            <div id="probabilityContainer"></div>
+        </div>
     </div>
 
     <script>
@@ -219,13 +205,13 @@
         function mapX(x) {
             const padding = 60;
             const w = canvas.width - padding * 2;
-            return padding + ((x - payload.x_min) / (payload.x_max - payload.x_min)) * w;
+            return padding + ((x - payload.x_min) / (payload.x_max - payload.x_min || 1)) * w;
         }
 
         function mapY(y) {
             const padding = 60;
             const h = canvas.height - padding * 2;
-            return canvas.height - padding - ((y - payload.y_min) / (payload.y_max - payload.y_min)) * h;
+            return canvas.height - padding - ((y - payload.y_min) / (payload.y_max - payload.y_min || 1)) * h;
         }
 
         function drawAxes() {
@@ -243,6 +229,7 @@
             ctx.fillStyle = "#222";
             ctx.font = "14px Arial";
             ctx.fillText("rssiOne", canvas.width / 2 - 20, canvas.height - 20);
+
             ctx.save();
             ctx.translate(20, canvas.height / 2 + 20);
             ctx.rotate(-Math.PI / 2);
@@ -362,6 +349,10 @@
                 payload = data;
                 currentIndex = 0;
                 updateInfo();
+                play();
+            })
+            .catch(err => {
+                console.error("animate-data 로드 실패:", err);
             });
     </script>
 </body>
