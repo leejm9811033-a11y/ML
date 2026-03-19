@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>Final Tuned SVC Report</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 28px; line-height: 1.6; color: #222; }
+    .card { border: 1px solid #ddd; border-radius: 14px; padding: 18px; margin-bottom: 20px; }
+    .tbl { border-collapse: collapse; width: 100%; }
+    .tbl th, .tbl td { border: 1px solid #ddd; padding: 8px 10px; text-align: center; }
+    .tbl th { background: #f3f4f6; }
+    .code { white-space: pre-wrap; background: #f9fafb; border: 1px solid #e5e7eb; padding: 12px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Final Tuned SVC Report</h1>
+
+  <div class="card">
+    <h2>이번 단계의 목적</h2>
+    <p>이미 feature set은 선택을 마쳤다고 보고, 이제는 같은 feature set 위에서 SVC의 하이퍼파라미터를 조정한다.</p>
+    <p>즉, 이번 단계는 feature engineering이 아니라 model tuning 단계다.</p>
+  </div>
+
+  <div class="card">
+    <h2>요약</h2>
+    <div class="code">=== Final Tuned SVC Summary ===<br>dataset: filtered_rssi.csv<br>feature_set: basic_plus_rssi_abs_diff<br>feature_list: rssiOne, rssiTwo, rssi_abs_diff<br>best_params: {&#x27;clf__C&#x27;: 100, &#x27;clf__class_weight&#x27;: &#x27;balanced&#x27;, &#x27;clf__gamma&#x27;: 0.3}<br>best_cv_macro_f1: 0.7405<br><br>=== Hold-out Test Classification Report ===<br>              precision    recall  f1-score   support
+
+      INSIDE     0.7708    0.7014    0.7345       633
+IN_VESTIBULE     0.7710    0.6978    0.7326       685
+     OUTSIDE     0.7179    0.8468    0.7770       679
+
+    accuracy                         0.7496      1997
+   macro avg     0.7532    0.7487    0.7480      1997
+weighted avg     0.7529    0.7496    0.7483      1997
+</div>
+  </div>
+
+  <div class="card">
+    <h2>GridSearchCV 결과 상위 조합</h2>
+    <table border="1" class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th>rank_test_score</th>
+      <th>cv_macro_f1_mean</th>
+      <th>cv_macro_f1_std</th>
+      <th>train_macro_f1_mean</th>
+      <th>train_macro_f1_std</th>
+      <th>C</th>
+      <th>gamma</th>
+      <th>class_weight</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>0.7405</td>
+      <td>0.0082</td>
+      <td>0.7426</td>
+      <td>0.0021</td>
+      <td>100.0</td>
+      <td>0.3</td>
+      <td>balanced</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>0.7402</td>
+      <td>0.0084</td>
+      <td>0.7429</td>
+      <td>0.0021</td>
+      <td>100.0</td>
+      <td>scale</td>
+      <td>balanced</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>0.7398</td>
+      <td>0.0082</td>
+      <td>0.7419</td>
+      <td>0.0023</td>
+      <td>30.0</td>
+      <td>0.3</td>
+      <td>balanced</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>0.7397</td>
+      <td>0.0082</td>
+      <td>0.7417</td>
+      <td>0.0024</td>
+      <td>1.0</td>
+      <td>1.0</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>0.7397</td>
+      <td>0.0089</td>
+      <td>0.7422</td>
+      <td>0.0022</td>
+      <td>100.0</td>
+      <td>scale</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>0.7397</td>
+      <td>0.0086</td>
+      <td>0.7451</td>
+      <td>0.0024</td>
+      <td>30.0</td>
+      <td>1.0</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>0.7397</td>
+      <td>0.0084</td>
+      <td>0.7428</td>
+      <td>0.0026</td>
+      <td>3.0</td>
+      <td>1.0</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>0.7396</td>
+      <td>0.0083</td>
+      <td>0.7416</td>
+      <td>0.0022</td>
+      <td>10.0</td>
+      <td>scale</td>
+      <td>balanced</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>0.7396</td>
+      <td>0.0087</td>
+      <td>0.7421</td>
+      <td>0.0023</td>
+      <td>30.0</td>
+      <td>scale</td>
+      <td>balanced</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>0.7395</td>
+      <td>0.0081</td>
+      <td>0.7416</td>
+      <td>0.0020</td>
+      <td>0.1</td>
+      <td>1.0</td>
+      <td>balanced</td>
+    </tr>
+    <tr>
+      <td>11</td>
+      <td>0.7394</td>
+      <td>0.0085</td>
+      <td>0.7416</td>
+      <td>0.0022</td>
+      <td>0.3</td>
+      <td>1.0</td>
+      <td>balanced</td>
+    </tr>
+    <tr>
+      <td>12</td>
+      <td>0.7393</td>
+      <td>0.0081</td>
+      <td>0.7443</td>
+      <td>0.0022</td>
+      <td>10.0</td>
+      <td>1.0</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>13</td>
+      <td>0.7393</td>
+      <td>0.0082</td>
+      <td>0.7414</td>
+      <td>0.0024</td>
+      <td>10.0</td>
+      <td>0.3</td>
+      <td>balanced</td>
+    </tr>
+    <tr>
+      <td>14</td>
+      <td>0.7392</td>
+      <td>0.0085</td>
+      <td>0.7419</td>
+      <td>0.0022</td>
+      <td>1.0</td>
+      <td>1.0</td>
+      <td>balanced</td>
+    </tr>
+    <tr>
+      <td>15</td>
+      <td>0.7392</td>
+      <td>0.0088</td>
+      <td>0.7449</td>
+      <td>0.0023</td>
+      <td>30.0</td>
+      <td>1.0</td>
+      <td>balanced</td>
+    </tr>
+    <tr>
+      <td>16</td>
+      <td>0.7391</td>
+      <td>0.0083</td>
+      <td>0.7417</td>
+      <td>0.0022</td>
+      <td>100.0</td>
+      <td>0.3</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>17</td>
+      <td>0.7390</td>
+      <td>0.0090</td>
+      <td>0.7429</td>
+      <td>0.0022</td>
+      <td>3.0</td>
+      <td>1.0</td>
+      <td>balanced</td>
+    </tr>
+    <tr>
+      <td>18</td>
+      <td>0.7389</td>
+      <td>0.0089</td>
+      <td>0.7410</td>
+      <td>0.0021</td>
+      <td>0.3</td>
+      <td>1.0</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>19</td>
+      <td>0.7389</td>
+      <td>0.0079</td>
+      <td>0.7409</td>
+      <td>0.0025</td>
+      <td>3.0</td>
+      <td>scale</td>
+      <td>balanced</td>
+    </tr>
+    <tr>
+      <td>20</td>
+      <td>0.7388</td>
+      <td>0.0082</td>
+      <td>0.7438</td>
+      <td>0.0022</td>
+      <td>10.0</td>
+      <td>1.0</td>
+      <td>balanced</td>
+    </tr>
+  </tbody>
+</table>
+  </div>
+
+  <div class="card">
+    <h2>Hold-out Test Confusion Matrix</h2>
+    <table border="1" class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>INSIDE</th>
+      <th>IN_VESTIBULE</th>
+      <th>OUTSIDE</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>INSIDE</th>
+      <td>444</td>
+      <td>96</td>
+      <td>93</td>
+    </tr>
+    <tr>
+      <th>IN_VESTIBULE</th>
+      <td>74</td>
+      <td>478</td>
+      <td>133</td>
+    </tr>
+    <tr>
+      <th>OUTSIDE</th>
+      <td>58</td>
+      <td>46</td>
+      <td>575</td>
+    </tr>
+  </tbody>
+</table>
+  </div>
+
+  <div class="card">
+    <h2>Hold-out Test Classification Report</h2>
+    <div class="code">              precision    recall  f1-score   support<br><br>      INSIDE     0.7708    0.7014    0.7345       633<br>IN_VESTIBULE     0.7710    0.6978    0.7326       685<br>     OUTSIDE     0.7179    0.8468    0.7770       679<br><br>    accuracy                         0.7496      1997<br>   macro avg     0.7532    0.7487    0.7480      1997<br>weighted avg     0.7529    0.7496    0.7483      1997<br></div>
+  </div>
+</body>
+</html>

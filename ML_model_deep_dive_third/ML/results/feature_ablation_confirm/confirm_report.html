@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>SVC Confirm Report</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 28px; line-height: 1.6; color:#222; }
+.card { border:1px solid #ddd; border-radius:14px; padding:18px; margin-bottom:20px; }
+.tbl { border-collapse: collapse; width: 100%; }
+.tbl th, .tbl td { border:1px solid #ddd; padding:8px 10px; text-align:center; }
+.tbl th { background:#f3f4f6; }
+.code { white-space:pre-wrap; background:#f9fafb; border:1px solid #e5e7eb; padding:12px; border-radius:8px; }
+</style></head><body>
+<h1>SVC Confirm Report</h1>
+<div class="card">
+  <h2>왜 이 단계가 필요한가</h2>
+  <p>1차 ablation에서는 빠른 모델로 후보를 고르고, 2차에서는 SVC(RBF)로 같은 후보를 다시 확인한다.</p>
+  <p>이 단계에서 살아남는 feature set이 최종 채택 후보가 된다.</p>
+</div>
+<div class="card">
+  <h2>요약</h2>
+  <div class="code">=== SVC Confirm Summary ===<br>dataset: filtered_rssi.csv<br>model_fixed: svc_rbf_confirm<br><br>[Best by repeated CV]<br>feature_set: basic_plus_stronger_weaker<br>feature_list: rssiOne, rssiTwo, stronger_rssi, weaker_rssi<br>macro_f1: 0.7408 ± 0.0085<br><br>[Best by group CV]<br>feature_set: basic_plus_rssi_abs_diff<br>macro_f1: 0.4972 ± 0.1844<br><br>[Interpretation]<br>- repeated CV가 좋으면 일반적인 랜덤 분할에서는 강하다<br>- group CV까지 좋으면 더 강한 일반화 후보다<br>- 두 결과를 같이 보고 최종 feature set을 고른다</div>
+</div>
+<div class="card">
+  <h2>Repeated CV 결과</h2>
+  <table border="1" class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th>feature_set</th>
+      <th>model</th>
+      <th>n_features</th>
+      <th>feature_list</th>
+      <th>accuracy_mean</th>
+      <th>accuracy_std</th>
+      <th>f1_macro_mean</th>
+      <th>f1_macro_std</th>
+      <th>precision_macro_mean</th>
+      <th>recall_macro_mean</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>basic_plus_stronger_weaker</td>
+      <td>svc_rbf_confirm</td>
+      <td>4</td>
+      <td>rssiOne, rssiTwo, stronger_rssi, weaker_rssi</td>
+      <td>0.7417</td>
+      <td>0.0084</td>
+      <td>0.7408</td>
+      <td>0.0085</td>
+      <td>0.7415</td>
+      <td>0.7411</td>
+    </tr>
+    <tr>
+      <td>basic_plus_rssi_abs_diff</td>
+      <td>svc_rbf_confirm</td>
+      <td>3</td>
+      <td>rssiOne, rssiTwo, rssi_abs_diff</td>
+      <td>0.7416</td>
+      <td>0.0088</td>
+      <td>0.7405</td>
+      <td>0.0089</td>
+      <td>0.7414</td>
+      <td>0.7409</td>
+    </tr>
+    <tr>
+      <td>basic</td>
+      <td>svc_rbf_confirm</td>
+      <td>2</td>
+      <td>rssiOne, rssiTwo</td>
+      <td>0.7412</td>
+      <td>0.0076</td>
+      <td>0.7402</td>
+      <td>0.0076</td>
+      <td>0.7415</td>
+      <td>0.7405</td>
+    </tr>
+    <tr>
+      <td>project_full_reference</td>
+      <td>svc_rbf_confirm</td>
+      <td>5</td>
+      <td>rssiOne, rssiTwo, rssi_mean, rssi_diff, rssi_abs_diff</td>
+      <td>0.7410</td>
+      <td>0.0091</td>
+      <td>0.7400</td>
+      <td>0.0093</td>
+      <td>0.7409</td>
+      <td>0.7404</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+        <div class="card">
+          <h2>GroupKFold 결과</h2>
+          <table border="1" class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th>feature_set</th>
+      <th>model</th>
+      <th>n_features</th>
+      <th>feature_list</th>
+      <th>accuracy_mean</th>
+      <th>accuracy_std</th>
+      <th>f1_macro_mean</th>
+      <th>f1_macro_std</th>
+      <th>precision_macro_mean</th>
+      <th>recall_macro_mean</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>basic_plus_rssi_abs_diff</td>
+      <td>svc_rbf_confirm</td>
+      <td>3</td>
+      <td>rssiOne, rssiTwo, rssi_abs_diff</td>
+      <td>0.6741</td>
+      <td>0.0896</td>
+      <td>0.4972</td>
+      <td>0.1844</td>
+      <td>0.5560</td>
+      <td>0.4720</td>
+    </tr>
+    <tr>
+      <td>project_full_reference</td>
+      <td>svc_rbf_confirm</td>
+      <td>5</td>
+      <td>rssiOne, rssiTwo, rssi_mean, rssi_diff, rssi_abs_diff</td>
+      <td>0.6729</td>
+      <td>0.0918</td>
+      <td>0.4971</td>
+      <td>0.1860</td>
+      <td>0.5566</td>
+      <td>0.4719</td>
+    </tr>
+    <tr>
+      <td>basic_plus_stronger_weaker</td>
+      <td>svc_rbf_confirm</td>
+      <td>4</td>
+      <td>rssiOne, rssiTwo, stronger_rssi, weaker_rssi</td>
+      <td>0.6691</td>
+      <td>0.0936</td>
+      <td>0.4960</td>
+      <td>0.1868</td>
+      <td>0.5567</td>
+      <td>0.4704</td>
+    </tr>
+    <tr>
+      <td>basic</td>
+      <td>svc_rbf_confirm</td>
+      <td>2</td>
+      <td>rssiOne, rssiTwo</td>
+      <td>0.6610</td>
+      <td>0.1001</td>
+      <td>0.4935</td>
+      <td>0.1888</td>
+      <td>0.5568</td>
+      <td>0.4652</td>
+    </tr>
+  </tbody>
+</table>
+        </div>
+        
+</body></html>

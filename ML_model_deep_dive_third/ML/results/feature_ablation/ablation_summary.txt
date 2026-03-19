@@ -1,0 +1,27 @@
+=== Feature Ablation Summary ===
+dataset: filtered_rssi.csv
+model_fixed: logreg_fixed
+repeated_cv: RepeatedStratifiedKFold (5 folds x 3 repeats)
+
+[Best by repeated CV]
+feature_set: project_full_reference
+feature_list: rssiOne, rssiTwo, rssi_mean, rssi_diff, rssi_abs_diff
+macro_f1: 0.7377 ± 0.0081
+accuracy: 0.7385 ± 0.0080
+
+[Delta vs basic - repeated CV]
+project_full_reference: delta_macro_f1=+0.0006, delta_std=-0.0004
+basic_plus_stronger_weaker: delta_macro_f1=+0.0006, delta_std=-0.0006
+basic_plus_rssi_abs_diff: delta_macro_f1=+0.0005, delta_std=-0.0006
+basic: delta_macro_f1=+0.0000, delta_std=+0.0000
+basic_plus_rssi_diff: delta_macro_f1=+0.0000, delta_std=+0.0000
+basic_plus_rssi_mean: delta_macro_f1=+0.0000, delta_std=+0.0000
+basic_plus_both_strong_weak: delta_macro_f1=-0.0009, delta_std=+0.0005
+basic_plus_stronger_signal: delta_macro_f1=-0.0010, delta_std=+0.0008
+
+[Interpretation Guide]
+- basic보다 mean이 올라가고 std가 비슷하거나 낮아지면 채택 후보
+- mean이 비슷한데 std만 줄어도 안정성 관점에서 후보
+- mean이 내려가고 std도 커지면 제거 후보
+- 첫 번째 실험에서는 repeated CV에서 살아남는 후보를 고른다
+- 다음 단계에서 그 후보만 SVC와 GroupKFold로 재검증한다

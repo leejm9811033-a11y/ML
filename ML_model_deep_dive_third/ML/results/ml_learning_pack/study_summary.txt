@@ -1,0 +1,6 @@
+=== ML Study Summary ===
+holdout_accuracy: 0.7471
+holdout_macro_f1: 0.7457
+best_repeated_cv_feature: project
+best_repeated_cv_macro_f1: 0.7412
+group_kfold_project_macro_f1: 0.5461

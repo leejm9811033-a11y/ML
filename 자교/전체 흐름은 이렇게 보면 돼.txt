@@ -1,0 +1,61 @@
+전체 흐름은 이렇게 보면 돼
+1. Android Studio 쪽
+
+스마트폰 앱으로 BLE RSSI 수집
+
+주변 BLE 2개를 스캔
+
+rssiOne, rssiTwo 저장
+
+locationStatus는 네가 직접 넣거나 버튼으로 선택
+
+CSV 저장
+
+예:
+
+name,locationStatus,timestamp,rssiOne,rssiTwo
+test_run_01,A,1710831001250,-67,-81
+test_run_01,A,1710831002250,-66,-82
+test_run_01,B,1710831011250,-75,-64
+2. 스마트폰에서 PC로 옮기기
+
+수집한 CSV 파일을 컴퓨터로 가져오기
+
+방법은 보통 이 중 하나야.
+
+USB 연결해서 복사
+
+카카오톡/메일로 보내기
+
+구글 드라이브 업로드
+
+깃 프로젝트의 data/ 폴더에 직접 넣기
+
+3. VS Code 쪽
+
+네 기존 머신러닝 프로젝트 data/ 폴더에 넣기
+
+예를 들면:
+
+ML/
+├─ data/
+│  ├─ raw_rssi.csv
+│  ├─ filtered_rssi.csv
+│  └─ smartphone_rssi.csv
+
+이렇게 두면 된다.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+그리고 안드로이드 스튜디오.

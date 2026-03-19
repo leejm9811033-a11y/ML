@@ -1,0 +1,4 @@
+﻿feature_set,accuracy_mean,accuracy_std,f1_macro_mean,f1_macro_std
+project,0.7425,0.0089,0.7412,0.009
+extended,0.7417,0.0088,0.7404,0.0089
+basic,0.7409,0.0084,0.7399,0.0084

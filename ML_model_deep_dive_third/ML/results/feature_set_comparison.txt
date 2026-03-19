@@ -1,0 +1,31 @@
+=== Feature Set Comparison Summary ===
+dataset: filtered_rssi.csv
+validation: RepeatedStratifiedKFold (5 folds x 3 repeats)
+
+[Feature set: basic]
+best_model: svc_rbf
+best_macro_f1: 0.7402 ± 0.0076
+best_accuracy: 0.7412 ± 0.0076
+n_features: 2
+
+[Feature set: project]
+best_model: svc_rbf
+best_macro_f1: 0.7400 ± 0.0093
+best_accuracy: 0.7410 ± 0.0091
+n_features: 5
+
+[Feature set: extended]
+best_model: svc_rbf
+best_macro_f1: 0.7396 ± 0.0090
+best_accuracy: 0.7413 ± 0.0090
+n_features: 10
+
+
+
+
+
+
+
+
+이번 결과만으로는 project feature가 basic보다 우수하다고 보기 어렵다.
+extended도 project 대비 평균 성능 개선은 없고, 안정성만 소폭 나아진 정도다.

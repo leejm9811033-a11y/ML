@@ -1,0 +1,5 @@
+﻿feature_set,model,n_features,feature_list,accuracy_mean,accuracy_std,f1_macro_mean,f1_macro_std,precision_macro_mean,recall_macro_mean
+basic_plus_stronger_weaker,svc_rbf_confirm,4,"rssiOne, rssiTwo, stronger_rssi, weaker_rssi",0.7417,0.0084,0.7408,0.0085,0.7415,0.7411
+basic_plus_rssi_abs_diff,svc_rbf_confirm,3,"rssiOne, rssiTwo, rssi_abs_diff",0.7416,0.0088,0.7405,0.0089,0.7414,0.7409
+basic,svc_rbf_confirm,2,"rssiOne, rssiTwo",0.7412,0.0076,0.7402,0.0076,0.7415,0.7405
+project_full_reference,svc_rbf_confirm,5,"rssiOne, rssiTwo, rssi_mean, rssi_diff, rssi_abs_diff",0.741,0.0091,0.74,0.0093,0.7409,0.7404

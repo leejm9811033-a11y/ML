@@ -1,0 +1,6 @@
+﻿feature,importance_mean,importance_std
+rssi_diff,0.1508,0.0046
+rssiOne,0.1138,0.009
+rssiTwo,0.0934,0.0081
+rssi_mean,0.0847,0.008
+rssi_abs_diff,0.0296,0.0045

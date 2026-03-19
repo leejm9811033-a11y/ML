@@ -1,0 +1,27 @@
+지금부터 진행 순서
+1단계
+
+feature_ablation_experiment_explained.py를 ML/scripts/에 넣고 실행
+
+python scripts/feature_ablation_experiment_explained.py
+
+이건 이미 방향을 잡는 용도라서, 빠르게 후보를 추리는 단계야.
+
+2단계
+
+살아남은 4개 후보만 SVC(RBF)로 다시 검증
+
+python scripts/confirm_top_ablation_with_svc.py
+
+이 스크립트는 아래 4개만 다시 본다.
+
+basic
+
+basic_plus_rssi_abs_diff
+
+basic_plus_stronger_weaker
+
+project_full_reference
+
+즉, 이제부터는 전체 feature를 다 돌리는 게 아니라
+후보 4개만 정밀 비교하는 단계야.

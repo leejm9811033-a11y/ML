@@ -1,0 +1,9 @@
+﻿feature_set,model,n_samples,n_features,feature_list,cv_total_runs,accuracy_mean,accuracy_std,f1_macro_mean,f1_macro_std,precision_macro_mean,recall_macro_mean
+project_full_reference,logreg_fixed,9984,5,"rssiOne, rssiTwo, rssi_mean, rssi_diff, rssi_abs_diff",15,0.7385,0.008,0.7377,0.0081,0.7382,0.738
+basic_plus_stronger_weaker,logreg_fixed,9984,4,"rssiOne, rssiTwo, stronger_rssi, weaker_rssi",15,0.7385,0.0078,0.7377,0.0079,0.7382,0.738
+basic_plus_rssi_abs_diff,logreg_fixed,9984,3,"rssiOne, rssiTwo, rssi_abs_diff",15,0.7384,0.0078,0.7377,0.0079,0.7381,0.738
+basic,logreg_fixed,9984,2,"rssiOne, rssiTwo",15,0.7377,0.0084,0.7371,0.0085,0.7375,0.7375
+basic_plus_rssi_diff,logreg_fixed,9984,3,"rssiOne, rssiTwo, rssi_diff",15,0.7377,0.0084,0.7371,0.0085,0.7375,0.7375
+basic_plus_rssi_mean,logreg_fixed,9984,3,"rssiOne, rssiTwo, rssi_mean",15,0.7377,0.0084,0.7371,0.0085,0.7375,0.7375
+basic_plus_both_strong_weak,logreg_fixed,9984,4,"rssiOne, rssiTwo, both_strong, both_weak",15,0.7368,0.0089,0.7362,0.0089,0.7365,0.7363
+basic_plus_stronger_signal,logreg_fixed,9984,3,"rssiOne, rssiTwo, stronger_signal",15,0.738,0.0092,0.7362,0.0093,0.7393,0.7367

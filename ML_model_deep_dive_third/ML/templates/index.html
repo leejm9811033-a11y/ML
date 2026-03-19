@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bluetooth RSSI ML 프로젝트</title>
+    <style>
+        :root {
+            --bg: #f4f7fb;
+            --card: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --line: #e5e7eb;
+            --blue: #2563eb;
+            --green: #059669;
+            --orange: #ea580c;
+            --purple: #7c3aed;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(180deg, #f7f9fc 0%, #eef4fb 100%);
+            color: var(--text);
+        }
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 36px 20px 56px;
+        }
+        .hero {
+            background: var(--card);
+            border: 1px solid rgba(37, 99, 235, 0.08);
+            border-radius: 22px;
+            padding: 30px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.06);
+            margin-bottom: 22px;
+        }
+        .eyebrow {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+        h1 {
+            margin: 0 0 10px;
+            font-size: 34px;
+            line-height: 1.2;
+        }
+        .hero p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.7;
+            max-width: 820px;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+            margin: 22px 0 10px;
+        }
+        .stat-card {
+            background: #f8fbff;
+            border: 1px solid #dbe7f6;
+            border-radius: 16px;
+            padding: 16px;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 8px;
+        }
+        .stat-value {
+            font-size: 26px;
+            font-weight: 700;
+        }
+        .stat-sub {
+            margin-top: 6px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+        .btn-group {
+            margin-top: 24px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 18px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.06);
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        .btn-primary { background: var(--blue); color: white; }
+        .btn-green { background: var(--green); color: white; }
+        .btn-orange { background: var(--orange); color: white; }
+        .btn-purple { background: var(--purple); color: white; }
+        .btn-secondary { background: #eef2f7; color: #111827; box-shadow: none; }
+        .grid {
+            display: grid;
+            grid-template-columns: 1.25fr 0.95fr;
+            gap: 20px;
+        }
+        .card {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 10px 24px rgba(0,0,0,0.05);
+        }
+        .card h2 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 22px;
+        }
+        .card p, .card li {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+        ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 14px;
+        }
+        .pill {
+            background: #f3f4f6;
+            color: #374151;
+            border-radius: 999px;
+            padding: 9px 12px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .note {
+            margin-top: 18px;
+            padding: 14px 16px;
+            border-radius: 14px;
+            background: #f8fafc;
+            border: 1px solid var(--line);
+            color: #374151;
+            line-height: 1.7;
+        }
+        code {
+            background: #eef2f7;
+            padding: 2px 6px;
+            border-radius: 6px;
+        }
+        @media (max-width: 900px) {
+            .grid { grid-template-columns: 1fr; }
+            h1 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <section class="hero">
+            <div class="eyebrow">Bluetooth RSSI · Classification · Flask Dashboard</div>
+            <h1>Bluetooth RSSI 기반 위치 상태 분류 프로젝트</h1>
+            <p>
+                raw_rssi와 filtered_rssi 데이터를 비교하고, 여러 분류 모델을 평가한 뒤,
+                Tuned SVC를 최종 후보 모델로 정리한 프로젝트입니다. 아래 페이지들에서
+                오차 대시보드, RSSI 애니메이션, 구간 그래프, 최종 결과 요약을 각각 확인할 수 있습니다.
+            </p>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-label">Final Model</div>
+                    <div class="stat-value">{{ metrics.model_name }}</div>
+                    <div class="stat-sub">최종 선택 모델</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Dataset</div>
+                    <div class="stat-value">{{ metrics.dataset }}</div>
+                    <div class="stat-sub">최종 평가 데이터</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Hold-out Accuracy</div>
+                    <div class="stat-value">{{ metrics.accuracy }}</div>
+                    <div class="stat-sub">테스트 정확도</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Hold-out Macro F1</div>
+                    <div class="stat-value">{{ metrics.macro_f1 }}</div>
+                    <div class="stat-sub">균형 성능 지표</div>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <a class="btn btn-primary" href="{{ url_for('dashboard') }}" target="_blank">오차 대시보드</a>
+                <a class="btn btn-green" href="{{ url_for('animate') }}" target="_blank">RSSI 애니메이션</a>
+                <a class="btn btn-orange" href="{{ url_for('zone_graph') }}" target="_blank">구간 성능 그래프</a>
+                <a class="btn btn-purple" href="{{ url_for('results_overview') }}" target="_blank">최종 결과 보기</a>
+                <a class="btn btn-primary" href="{{ url_for('model_deep_dive') }}" target="_blank">
+                    모델 비교 심화 보기
+                </a>
+                <a class="btn btn-secondary" href="/">새로고침</a>
+            </div>
+            <div style="margin-top:16px;">
+            <a href="{{ url_for('results_file', filename='ml_learning_pack/ml_learning_explained_report.html') }}"
+                target="_blank"
+                style="display:inline-block; padding:12px 18px; border-radius:12px; background:#7c3aed; color:white; text-decoration:none; font-weight:700;">
+                머신러닝 학습용 상세 리포트 보기
+            </a>
+            </div>
+        </section>
+
+        <section class="grid">
+            <div class="card">
+                <h2>이 프로젝트에서 한 일</h2>
+                <ul>
+                    <li>RSSI 2개 채널에서 평균, 차이, 절대차이 feature를 구성했습니다.</li>
+                    <li>Logistic Regression, SVC(RBF), Random Forest, KNN을 비교했습니다.</li>
+                    <li>교차검증과 GridSearchCV로 최종 모델을 고정했습니다.</li>
+                    <li>Confusion Matrix와 클래스별 Recall로 오분류 방향을 해석했습니다.</li>
+                </ul>
+                <div class="pill-row">
+                    <span class="pill">raw_rssi vs filtered_rssi</span>
+                    <span class="pill">cross-validation</span>
+                    <span class="pill">GridSearchCV</span>
+                    <span class="pill">macro F1</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>빠른 해석</h2>
+                <p>
+                    전처리된 <strong>filtered_rssi</strong>가 raw_rssi보다 확실히 좋은 성능을 보였고,
+                    최종적으로는 <strong>Tuned SVC</strong>가 가장 안정적인 결과를 보였습니다.
+                    다만 성능 향상의 핵심은 더 복잡한 모델보다 <strong>전처리와 feature engineering</strong>에
+                    더 가까웠습니다.
+                </p>
+                <div class="note">
+                    현재 프로젝트는 실제 거리(distance) 기반 연속 오차보다,
+                    <strong>구간 분류 성능</strong>을 중심으로 결과를 해석하는 구조입니다.
+                    그래서 지금 페이지는 "거리당 오차"보다 "구간별 분류 성능"을 보여주는 데 맞춰져 있습니다.
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

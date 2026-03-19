@@ -1,0 +1,17 @@
+=== Final Tuned SVC Summary ===
+dataset: filtered_rssi.csv
+feature_set: basic_plus_rssi_abs_diff
+feature_list: rssiOne, rssiTwo, rssi_abs_diff
+best_params: {'clf__C': 100, 'clf__class_weight': 'balanced', 'clf__gamma': 0.3}
+best_cv_macro_f1: 0.7405
+
+=== Hold-out Test Classification Report ===
+              precision    recall  f1-score   support
+
+      INSIDE     0.7708    0.7014    0.7345       633
+IN_VESTIBULE     0.7710    0.6978    0.7326       685
+     OUTSIDE     0.7179    0.8468    0.7770       679
+
+    accuracy                         0.7496      1997
+   macro avg     0.7532    0.7487    0.7480      1997
+weighted avg     0.7529    0.7496    0.7483      1997

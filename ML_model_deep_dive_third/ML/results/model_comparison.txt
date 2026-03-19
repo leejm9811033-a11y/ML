@@ -1,0 +1,70 @@
+[튜닝 결과 추가 - svc_rbf_tuned]
+
+dataset: filtered_rssi.csv
+model: svc_rbf_tuned
+
+best_params:
+- C = 100
+- gamma = 0.3
+- class_weight = None
+
+cross_validation:
+- cv_macro_f1_mean = 0.7402
+- cv_macro_f1_std = 0.0089
+- train_macro_f1_mean = 0.7423
+- train_macro_f1_std = 0.0031
+
+holdout_test:
+- accuracy = 0.7471
+- macro_f1 = 0.7457
+
+summary:
+- filtered_rssi 기반 SVC는 가장 안정적인 성능을 보인 최종 후보 모델이다.
+- 튜닝 후 성능은 양호하지만, 기본 svc_rbf의 cv macro f1 0.7404와 비교하면 큰 향상은 없었다.
+- 따라서 성능 개선의 핵심은 모델 변경보다 feature engineering과 오차 분석에 있을 가능성이 크다.
+
+
+------------------------------------------------------------------------------------------------------
+
+
+svc_rbf_tuned | filtered_rssi | C=100, gamma=0.3, class_weight=None | cv_macro_f1=0.7402±0.0089 | holdout_acc=0.7471 | holdout_macro_f1=0.7457
+
+
+------------------------------------------------------------------------------------------------------
+
+[Confusion Matrix 해석]
+
+confusion_matrix (actual x predicted):
+- INSIDE         -> INSIDE 438, IN_VESTIBULE 98, OUTSIDE 97
+- IN_VESTIBULE   -> INSIDE 70, IN_VESTIBULE 485, OUTSIDE 130
+- OUTSIDE        -> INSIDE 58, IN_VESTIBULE 52, OUTSIDE 569
+
+class_recall:
+- INSIDE = 438 / 633 = 0.6919
+- IN_VESTIBULE = 485 / 685 = 0.7080
+- OUTSIDE = 569 / 679 = 0.8380
+
+interpretation:
+- OUTSIDE는 세 클래스 중 가장 잘 분류되었다.
+- INSIDE는 다른 두 구간으로 비교적 고르게 오분류되며, 경계 샘플에 대한 혼동이 존재한다.
+- IN_VESTIBULE는 INSIDE보다 OUTSIDE로 더 자주 오분류되었다.
+- 이는 입구/경계 구간의 RSSI 패턴이 외부 환경과 더 유사하게 나타나는 경우가 있음을 시사한다.
+
+final_interpretation:
+- 최종 SVC 모델은 filtered_rssi 데이터에서 안정적인 성능을 보였으며, 특히 OUTSIDE 구간 분류에 강점을 보였다.
+- 반면 INSIDE와 IN_VESTIBULE는 경계 특성으로 인해 상대적으로 혼동이 존재했다.
+- 따라서 현재 단계에서의 주요 개선 방향은 더 복잡한 모델 적용보다, 경계 구간을 더 잘 설명할 수 있는 feature engineering과 오차 분석에 있다.
+
+
+
+
+
+
+
+
+
+
+
+
+
+

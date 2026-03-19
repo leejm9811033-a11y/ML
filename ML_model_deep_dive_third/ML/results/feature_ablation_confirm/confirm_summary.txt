@@ -1,0 +1,17 @@
+=== SVC Confirm Summary ===
+dataset: filtered_rssi.csv
+model_fixed: svc_rbf_confirm
+
+[Best by repeated CV]
+feature_set: basic_plus_stronger_weaker
+feature_list: rssiOne, rssiTwo, stronger_rssi, weaker_rssi
+macro_f1: 0.7408 ± 0.0085
+
+[Best by group CV]
+feature_set: basic_plus_rssi_abs_diff
+macro_f1: 0.4972 ± 0.1844
+
+[Interpretation]
+- repeated CV가 좋으면 일반적인 랜덤 분할에서는 강하다
+- group CV까지 좋으면 더 강한 일반화 후보다
+- 두 결과를 같이 보고 최종 feature set을 고른다

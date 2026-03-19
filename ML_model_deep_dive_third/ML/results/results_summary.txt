@@ -1,0 +1,17 @@
+[프로젝트 목적]
+본 프로젝트는 Bluetooth RSSI 데이터를 이용하여 사용자의 위치 상태를 INSIDE, IN_VESTIBULE, OUTSIDE의 세 구간으로 분류하는 것을 목표로 하였다.
+
+[데이터 및 전처리]
+원본 raw_rssi 데이터와 필터링된 filtered_rssi 데이터를 각각 사용하여 성능을 비교하였다. 비교 결과, filtered_rssi 데이터가 raw_rssi보다 전반적으로 더 높은 성능을 보였으며, 전처리가 위치 분류 성능 향상에 중요한 역할을 한다는 것을 확인하였다.
+
+[모델 비교]
+Logistic Regression, SVC(RBF), Random Forest, KNN 모델을 비교한 결과, filtered_rssi 데이터에서 SVC(RBF)가 가장 높은 성능을 보였다. 기본 SVC의 교차검증 기준 macro F1은 약 0.7404였고, Logistic Regression도 비슷한 수준의 성능을 보였다.
+
+[최종 모델]
+최종 모델은 filtered_rssi 데이터를 사용한 Tuned SVC로 선정하였다. 최적 하이퍼파라미터는 C=100, gamma=0.3이며, hold-out test 기준 accuracy는 0.7471, macro F1은 0.7457이었다.
+
+[오분류 분석]
+Confusion matrix 분석 결과, OUTSIDE 클래스는 가장 높은 recall을 보여 비교적 안정적으로 분류되었다. 반면 INSIDE와 IN_VESTIBULE는 경계 구간 특성상 혼동이 존재하였다. 특히 IN_VESTIBULE가 OUTSIDE로 분류되는 경우가 상대적으로 많아, 경계 영역의 RSSI 패턴이 외부 환경과 유사하게 나타날 수 있음을 확인하였다.
+
+[결론]
+본 실험을 통해 RSSI 기반 위치 상태 분류에서 전처리의 효과가 크다는 점을 확인하였다. 또한 filtered_rssi 기반 SVC 모델이 가장 안정적인 성능을 보였으며, 현재 단계에서의 주요 개선 방향은 더 복잡한 모델 적용보다 feature engineering과 경계 구간 오차 분석에 있다는 점을 확인하였다.

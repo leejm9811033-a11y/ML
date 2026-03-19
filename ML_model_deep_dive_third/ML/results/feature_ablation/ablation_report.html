@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Feature Ablation Report</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 28px;
+  line-height: 1.6;
+  color: #222;
+}
+h1, h2, h3 {
+  color: #1f2937;
+}
+.card {
+  border: 1px solid #ddd;
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 20px;
+  background: #fff;
+}
+.tbl {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 10px;
+  font-size: 14px;
+}
+.tbl th, .tbl td {
+  border: 1px solid #ddd;
+  padding: 8px 10px;
+  text-align: center;
+}
+.tbl th {
+  background: #f3f4f6;
+}
+img {
+  max-width: 100%;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #fff;
+}
+.code {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px;
+  white-space: pre-wrap;
+}
+em.note {
+  color: #4b5563;
+}
+</style>
+</head>
+<body>
+<h1>Feature Ablation Report</h1>
+
+<div class="card">
+  <h2>이번 실험의 질문</h2>
+  <p>
+    기본 RSSI 2개만 쓰는 <strong>basic</strong>을 기준으로,
+    어떤 파생 feature를 하나씩 추가했을 때 성능이 실제로 올라가는지 확인한다.
+  </p>
+  <p>
+    이번 실험에서는 모델을 바꾸지 않고 <strong>Logistic Regression</strong>으로 고정했다.
+    첫 번째 ablation은 빠르게 여러 feature를 비교하는 것이 중요하므로, 속도와 해석이 쉬운 모델을 먼저 사용한다.
+  </p>
+</div>
+
+<div class="card">
+  <h2>결과 해석 방법</h2>
+  <p><strong>macro F1 mean</strong>: 전체 클래스 성능의 평균 수준이다. 높을수록 좋다.</p>
+  <p><strong>macro F1 std</strong>: split이 바뀌어도 성능이 얼마나 흔들리는지 보여준다. 낮을수록 안정적이다.</p>
+  <p>
+    따라서 가장 좋은 후보는 보통
+    <strong>평균이 높고</strong> 동시에 <strong>표준편차가 너무 크지 않은</strong> feature set이다.
+  </p>
+  <p class="note"><em class="note">group split 결과는 더 어려운 평가라서 repeated CV보다 낮게 나오는 것이 자연스럽다.</em></p>
+</div>
+
+<div class="card">
+  <h2>요약</h2>
+  <div class="code">=== Feature Ablation Summary ===<br>dataset: filtered_rssi.csv<br>model_fixed: logreg_fixed<br>repeated_cv: RepeatedStratifiedKFold (5 folds x 3 repeats)<br><br>[Best by repeated CV]<br>feature_set: project_full_reference<br>feature_list: rssiOne, rssiTwo, rssi_mean, rssi_diff, rssi_abs_diff<br>macro_f1: 0.7377 ± 0.0081<br>accuracy: 0.7385 ± 0.0080<br><br>[Delta vs basic - repeated CV]<br>project_full_reference: delta_macro_f1=+0.0006, delta_std=-0.0004<br>basic_plus_stronger_weaker: delta_macro_f1=+0.0006, delta_std=-0.0006<br>basic_plus_rssi_abs_diff: delta_macro_f1=+0.0005, delta_std=-0.0006<br>basic: delta_macro_f1=+0.0000, delta_std=+0.0000<br>basic_plus_rssi_diff: delta_macro_f1=+0.0000, delta_std=+0.0000<br>basic_plus_rssi_mean: delta_macro_f1=+0.0000, delta_std=+0.0000<br>basic_plus_both_strong_weak: delta_macro_f1=-0.0009, delta_std=+0.0005<br>basic_plus_stronger_signal: delta_macro_f1=-0.0010, delta_std=+0.0008<br><br>[Interpretation Guide]<br>- basic보다 mean이 올라가고 std가 비슷하거나 낮아지면 채택 후보<br>- mean이 비슷한데 std만 줄어도 안정성 관점에서 후보<br>- mean이 내려가고 std도 커지면 제거 후보<br>- 첫 번째 실험에서는 repeated CV에서 살아남는 후보를 고른다<br>- 다음 단계에서 그 후보만 SVC와 GroupKFold로 재검증한다</div>
+</div>
+
+<div class="card">
+  <h2>Repeated CV 결과</h2>
+  <table border="1" class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th>feature_set</th>
+      <th>model</th>
+      <th>n_samples</th>
+      <th>n_features</th>
+      <th>feature_list</th>
+      <th>cv_total_runs</th>
+      <th>accuracy_mean</th>
+      <th>accuracy_std</th>
+      <th>f1_macro_mean</th>
+      <th>f1_macro_std</th>
+      <th>precision_macro_mean</th>
+      <th>recall_macro_mean</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>project_full_reference</td>
+      <td>logreg_fixed</td>
+      <td>9984</td>
+      <td>5</td>
+      <td>rssiOne, rssiTwo, rssi_mean, rssi_diff, rssi_abs_diff</td>
+      <td>15</td>
+      <td>0.7385</td>
+      <td>0.0080</td>
+      <td>0.7377</td>
+      <td>0.0081</td>
+      <td>0.7382</td>
+      <td>0.7380</td>
+    </tr>
+    <tr>
+      <td>basic_plus_stronger_weaker</td>
+      <td>logreg_fixed</td>
+      <td>9984</td>
+      <td>4</td>
+      <td>rssiOne, rssiTwo, stronger_rssi, weaker_rssi</td>
+      <td>15</td>
+      <td>0.7385</td>
+      <td>0.0078</td>
+      <td>0.7377</td>
+      <td>0.0079</td>
+      <td>0.7382</td>
+      <td>0.7380</td>
+    </tr>
+    <tr>
+      <td>basic_plus_rssi_abs_diff</td>
+      <td>logreg_fixed</td>
+      <td>9984</td>
+      <td>3</td>
+      <td>rssiOne, rssiTwo, rssi_abs_diff</td>
+      <td>15</td>
+      <td>0.7384</td>
+      <td>0.0078</td>
+      <td>0.7377</td>
+      <td>0.0079</td>
+      <td>0.7381</td>
+      <td>0.7380</td>
+    </tr>
+    <tr>
+      <td>basic</td>
+      <td>logreg_fixed</td>
+      <td>9984</td>
+      <td>2</td>
+      <td>rssiOne, rssiTwo</td>
+      <td>15</td>
+      <td>0.7377</td>
+      <td>0.0084</td>
+      <td>0.7371</td>
+      <td>0.0085</td>
+      <td>0.7375</td>
+      <td>0.7375</td>
+    </tr>
+    <tr>
+      <td>basic_plus_rssi_diff</td>
+      <td>logreg_fixed</td>
+      <td>9984</td>
+      <td>3</td>
+      <td>rssiOne, rssiTwo, rssi_diff</td>
+      <td>15</td>
+      <td>0.7377</td>
+      <td>0.0084</td>
+      <td>0.7371</td>
+      <td>0.0085</td>
+      <td>0.7375</td>
+      <td>0.7375</td>
+    </tr>
+    <tr>
+      <td>basic_plus_rssi_mean</td>
+      <td>logreg_fixed</td>
+      <td>9984</td>
+      <td>3</td>
+      <td>rssiOne, rssiTwo, rssi_mean</td>
+      <td>15</td>
+      <td>0.7377</td>
+      <td>0.0084</td>
+      <td>0.7371</td>
+      <td>0.0085</td>
+      <td>0.7375</td>
+      <td>0.7375</td>
+    </tr>
+    <tr>
+      <td>basic_plus_both_strong_weak</td>
+      <td>logreg_fixed</td>
+      <td>9984</td>
+      <td>4</td>
+      <td>rssiOne, rssiTwo, both_strong, both_weak</td>
+      <td>15</td>
+      <td>0.7368</td>
+      <td>0.0089</td>
+      <td>0.7362</td>
+      <td>0.0089</td>
+      <td>0.7365</td>
+      <td>0.7363</td>
+    </tr>
+    <tr>
+      <td>basic_plus_stronger_signal</td>
+      <td>logreg_fixed</td>
+      <td>9984</td>
+      <td>3</td>
+      <td>rssiOne, rssiTwo, stronger_signal</td>
+      <td>15</td>
+      <td>0.7380</td>
+      <td>0.0092</td>
+      <td>0.7362</td>
+      <td>0.0093</td>
+      <td>0.7393</td>
+      <td>0.7367</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+
+<div class="card">
+  <h2>Macro F1 평균 비교</h2>
+  <img src="ablation_macro_f1.png" alt="ablation macro f1">
+</div>
+
+<div class="card">
+  <h2>Macro F1 표준편차 비교</h2>
+  <img src="ablation_stability.png" alt="ablation stability">
+</div>
+
+<div class="card">
+  <h2>실험 후 다음 질문</h2>
+  <p>1. basic보다 확실히 좋아지는 단일 feature가 있는가?</p>
+  <p>2. 평균은 좋아지지만 표준편차가 너무 커지는 feature는 없는가?</p>
+  <p>3. repeated CV에서는 좋아 보이는데 group split에서는 무너지는 feature는 없는가?</p>
+  <p>4. 효과가 있는 feature만 모아서 다음 단계의 '작은 조합 실험'으로 넘어갈 수 있는가?</p>
+</div>
+
+</body>
+</html>

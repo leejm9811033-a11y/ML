@@ -1,0 +1,18 @@
+이 프로젝트의 완성도를 올리기 위해, feature engineering + 반복 검증을 해보자. 그리고 " https://scikit-learn.org/stable/ "이 사이트를 참고해서 여기서 더 나아갈게 있는지 봐줘. 그리고 내가 머신 러닝은 많이 안해봤으니까. 자세하게 알려줘.
+
+
+
+feature engineering → 교차검증 → hard split → learning curve / validation curve → permutation importance → confusion matrix 해석
+
+
+
+
+
+
+
+교차검증은 한 번의 train/test split 운에 덜 흔들리게 해 주고, learning curve는 데이터가 더 있으면 좋아질지, validation curve는 하이퍼파라미터가 과한지 부족한지, permutation importance는 어떤 feature에 모델이 실제로 의존하는지 보여준다. Pipeline으로 전처리와 모델을 묶는 것도 데이터 누수를 막는 기본 습관이라 중요하다.
+https://scikit-learn.org/stable/modules/cross_validation.html
+
+
+지금 네가 가장 깊게 배울 수 있는 공부 루프는 이거야.
+새 feature 하나 추가 → repeated CV로 평균/표준편차 확인 → hard split에서도 버티는지 확인 → permutation importance와 confusion matrix로 왜 그런지 해석.

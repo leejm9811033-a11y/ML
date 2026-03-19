@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>머신러닝 분석 홈</title>
+</head>
+<body>
+    <h1>머신러닝 분석 홈</h1>
+    <p>RSSI 기반 위치 구간 분류 결과와 오차 분석 자료를 볼 수 있습니다.</p>
+
+    <ul>
+        <li><a href="{{ url_for('ml_dashboard') }}">오차 분석 대시보드 보기</a></li>
+        <li><a href="{{ url_for('static', filename='reports/ml_error_dashboard.html') }}" target="_blank">대시보드 새 창으로 열기</a></li>
+    </ul>
+
+    <p><a href="{{ url_for('index') }}">메인으로 돌아가기</a></p>
+</body>
+</html>

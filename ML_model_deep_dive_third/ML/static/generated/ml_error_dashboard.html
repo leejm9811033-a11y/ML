@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML Error Dashboard</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+    <div class="page">
+        <section class="hero fade-up">
+            <h1>ML Error Dashboard</h1>
+            <p>
+                위치 구간별 오차를 시각적으로 확인하기 위한 독립 대시보드입니다.
+                표뿐 아니라 구간별 막대그래프로도 성능 차이를 비교할 수 있도록 구성했습니다.
+            </p>
+        </section>
+
+        <h2 class="section-title fade-up">요약 지표</h2>
+        <section class="summary-grid">
+            <div class="card fade-up">
+                <h3>전체 평균 오차</h3>
+                <div class="metric">1.60 m</div>
+                <div class="metric-sub">구간 평균 오차 기준</div>
+            </div>
+
+            <div class="card fade-up">
+                <h3>최소 평균 오차</h3>
+                <div class="metric">0.84 m</div>
+                <div class="metric-sub">A 구간이 가장 안정적</div>
+            </div>
+
+            <div class="card fade-up">
+                <h3>최대 오차</h3>
+                <div class="metric">4.76 m</div>
+                <div class="metric-sub">C 구간에서 가장 큼</div>
+            </div>
+
+            <div class="card fade-up">
+                <h3>측정 포인트 수</h3>
+                <div class="metric">24</div>
+                <div class="metric-sub">현재 대시보드 기준</div>
+            </div>
+        </section>
+
+        <h2 class="section-title fade-up">구간별 핵심 인사이트</h2>
+        <section class="insight-grid">
+            <div class="card fade-up">
+                <h3>가장 안정적인 구간</h3>
+                <div class="insight-main">A 구간</div>
+                <div class="metric-sub">평균 오차 0.84 m</div>
+            </div>
+            <div class="card fade-up">
+                <h3>가장 개선이 필요한 구간</h3>
+                <div class="insight-main">C 구간</div>
+                <div class="metric-sub">평균 오차 2.94 m</div>
+            </div>
+            <div class="card fade-up">
+                <h3>변동성이 가장 큰 구간</h3>
+                <div class="insight-main">C 구간</div>
+                <div class="metric-sub">표준편차 0.88</div>
+            </div>
+        </section>
+
+        <h2 class="section-title fade-up">구간별 오차 그래프</h2>
+        <section class="chart-grid">
+            <div class="chart-card fade-up">
+                <h3>평균 오차 비교</h3>
+                <p class="chart-sub">구간별 대표 오차 수준</p>
+                
+        <div class="metric-bar-row fade-up">
+            <div class="metric-bar-header">
+                <span class="metric-zone">A 구간</span>
+                <span class="metric-value">0.84 m</span>
+            </div>
+            <div class="metric-bar-bg">
+                <div class="metric-bar-fill fill-good" data-width="28.6"></div>
+            </div>
+        </div>
+        
+
+        <div class="metric-bar-row fade-up">
+            <div class="metric-bar-header">
+                <span class="metric-zone">B 구간</span>
+                <span class="metric-value">1.52 m</span>
+            </div>
+            <div class="metric-bar-bg">
+                <div class="metric-bar-fill fill-mid" data-width="51.7"></div>
+            </div>
+        </div>
+        
+
+        <div class="metric-bar-row fade-up">
+            <div class="metric-bar-header">
+                <span class="metric-zone">C 구간</span>
+                <span class="metric-value">2.94 m</span>
+            </div>
+            <div class="metric-bar-bg">
+                <div class="metric-bar-fill fill-bad" data-width="100.0"></div>
+            </div>
+        </div>
+        
+
+        <div class="metric-bar-row fade-up">
+            <div class="metric-bar-header">
+                <span class="metric-zone">D 구간</span>
+                <span class="metric-value">1.11 m</span>
+            </div>
+            <div class="metric-bar-bg">
+                <div class="metric-bar-fill fill-good" data-width="37.8"></div>
+            </div>
+        </div>
+        
+            </div>
+
+            <div class="chart-card fade-up">
+                <h3>최대 오차 비교</h3>
+                <p class="chart-sub">최악의 경우 얼마나 벗어나는지</p>
+                
+        <div class="metric-bar-row fade-up">
+            <div class="metric-bar-header">
+                <span class="metric-zone">A 구간</span>
+                <span class="metric-value">1.36 m</span>
+            </div>
+            <div class="metric-bar-bg">
+                <div class="metric-bar-fill fill-good" data-width="28.6"></div>
+            </div>
+        </div>
+        
+
+        <div class="metric-bar-row fade-up">
+            <div class="metric-bar-header">
+                <span class="metric-zone">B 구간</span>
+                <span class="metric-value">2.48 m</span>
+            </div>
+            <div class="metric-bar-bg">
+                <div class="metric-bar-fill fill-mid" data-width="52.1"></div>
+            </div>
+        </div>
+        
+
+        <div class="metric-bar-row fade-up">
+            <div class="metric-bar-header">
+                <span class="metric-zone">C 구간</span>
+                <span class="metric-value">4.76 m</span>
+            </div>
+            <div class="metric-bar-bg">
+                <div class="metric-bar-fill fill-bad" data-width="100.0"></div>
+            </div>
+        </div>
+        
+
+        <div class="metric-bar-row fade-up">
+            <div class="metric-bar-header">
+                <span class="metric-zone">D 구간</span>
+                <span class="metric-value">1.83 m</span>
+            </div>
+            <div class="metric-bar-bg">
+                <div class="metric-bar-fill fill-good" data-width="38.4"></div>
+            </div>
+        </div>
+        
+            </div>
+
+            <div class="chart-card fade-up">
+                <h3>표준편차 비교</h3>
+                <p class="chart-sub">구간별 오차의 흔들림 정도</p>
+                
+        <div class="metric-bar-row fade-up">
+            <div class="metric-bar-header">
+                <span class="metric-zone">A 구간</span>
+                <span class="metric-value">0.21</span>
+            </div>
+            <div class="metric-bar-bg">
+                <div class="metric-bar-fill fill-good" data-width="23.9"></div>
+            </div>
+        </div>
+        
+
+        <div class="metric-bar-row fade-up">
+            <div class="metric-bar-header">
+                <span class="metric-zone">B 구간</span>
+                <span class="metric-value">0.46</span>
+            </div>
+            <div class="metric-bar-bg">
+                <div class="metric-bar-fill fill-mid" data-width="52.3"></div>
+            </div>
+        </div>
+        
+
+        <div class="metric-bar-row fade-up">
+            <div class="metric-bar-header">
+                <span class="metric-zone">C 구간</span>
+                <span class="metric-value">0.88</span>
+            </div>
+            <div class="metric-bar-bg">
+                <div class="metric-bar-fill fill-bad" data-width="100.0"></div>
+            </div>
+        </div>
+        
+
+        <div class="metric-bar-row fade-up">
+            <div class="metric-bar-header">
+                <span class="metric-zone">D 구간</span>
+                <span class="metric-value">0.34</span>
+            </div>
+            <div class="metric-bar-bg">
+                <div class="metric-bar-fill fill-good" data-width="38.6"></div>
+            </div>
+        </div>
+        
+            </div>
+        </section>
+
+        <h2 class="section-title fade-up">구간별 오차 표</h2>
+        <section class="table-wrap fade-up">
+            <table>
+                <thead>
+                    <tr>
+                        <th>구간</th>
+                        <th>평균 오차</th>
+                        <th>최대 오차</th>
+                        <th>표준편차</th>
+                        <th>상태</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+        <tr>
+            <td>A 구간</td>
+            <td>0.84 m</td>
+            <td>1.36 m</td>
+            <td>0.21</td>
+            <td><span class="badge badge-good">양호</span></td>
+        </tr>
+        
+
+        <tr>
+            <td>B 구간</td>
+            <td>1.52 m</td>
+            <td>2.48 m</td>
+            <td>0.46</td>
+            <td><span class="badge badge-mid">보통</span></td>
+        </tr>
+        
+
+        <tr>
+            <td>C 구간</td>
+            <td>2.94 m</td>
+            <td>4.76 m</td>
+            <td>0.88</td>
+            <td><span class="badge badge-bad">주의</span></td>
+        </tr>
+        
+
+        <tr>
+            <td>D 구간</td>
+            <td>1.11 m</td>
+            <td>1.83 m</td>
+            <td>0.34</td>
+            <td><span class="badge badge-good">양호</span></td>
+        </tr>
+        
+                </tbody>
+            </table>
+        </section>
+    </div>
+
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>

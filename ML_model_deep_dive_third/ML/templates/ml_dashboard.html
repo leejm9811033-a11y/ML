@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>오차 분석 대시보드</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .topbar {
+            padding: 14px 20px;
+            border-bottom: 1px solid #ddd;
+            background: #f8f8f8;
+        }
+
+        .topbar a {
+            margin-right: 16px;
+            text-decoration: none;
+            color: #333;
+        }
+
+        .frame-wrap {
+            width: 100%;
+            height: calc(100vh - 58px);
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <a href="{{ url_for('index') }}">메인</a>
+        <a href="{{ url_for('ml_home') }}">ML 홈</a>
+        <a href="{{ url_for('static', filename='reports/ml_error_dashboard.html') }}" target="_blank">새 창으로 열기</a>
+    </div>
+
+    <div class="frame-wrap">
+        <iframe src="{{ url_for('static', filename='reports/ml_error_dashboard.html') }}"></iframe>
+    </div>
+</body>
+</html>
