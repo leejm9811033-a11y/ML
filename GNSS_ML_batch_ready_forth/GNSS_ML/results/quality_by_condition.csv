@@ -1,0 +1,2 @@
+condition_key,n_windows,n_logs,stable_count,unstable_count,stable_ratio,mean_fix_accuracy_m,mean_pos_jump_m,mean_cn0,mean_top4_cn0,mean_visible_sat,mean_used_sat
+open_hand | pos=hand | cover=none | motion=still,61,2,17,44,0.2786885245901639,14.777697189285716,3.2727486243856827,21.781286809972944,24.45429643633587,7.4838797814207645,8.701639344262293

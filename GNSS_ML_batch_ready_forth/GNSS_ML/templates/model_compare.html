@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}모델 비교{% endblock %}
+
+{% block content %}
+  <h2>모델 비교 결과</h2>
+
+  {% if rows %}
+  <table>
+    <thead>
+      <tr>
+        <th>model</th>
+        <th>accuracy_mean</th>
+        <th>accuracy_std</th>
+        <th>f1_macro_mean</th>
+        <th>f1_macro_std</th>
+        <th>n_samples</th>
+        <th>class_balance</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <td>{{ row.model }}</td>
+        <td>{{ row.accuracy_mean }}</td>
+        <td>{{ row.accuracy_std }}</td>
+        <td>{{ row.f1_macro_mean }}</td>
+        <td>{{ row.f1_macro_std }}</td>
+        <td>{{ row.n_samples }}</td>
+        <td>{{ row.class_balance }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>model_comparison.csv가 아직 없습니다.</p>
+  {% endif %}
+{% endblock %}

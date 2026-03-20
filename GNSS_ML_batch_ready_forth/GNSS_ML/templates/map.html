@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}지도 시각화{% endblock %}
+
+{% block head_extra %}
+<script
+  type="text/javascript"
+  src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=bixef1lnm8">
+</script>
+{% endblock %}
+
+{% block content %}
+  <h2>GNSS Window Map</h2>
+  <div id="map" style="width:100%; height:700px;"></div>
+
+  <script>
+    const points = {{ points | tojson }};
+    const center = new naver.maps.LatLng(37.4994478, 127.0320411);
+    const map = new naver.maps.Map('map', { center, zoom: 17 });
+    const bounds = new naver.maps.LatLngBounds();
+
+    function markerColor(label) {
+      return label === "stable" ? "#2ecc71" : "#e74c3c";
+    }
+
+    points.forEach((p) => {
+      const pos = new naver.maps.LatLng(p.lat, p.lng);
+      bounds.extend(pos);
+
+      const marker = new naver.maps.Marker({
+        map: map,
+        position: pos,
+        title: `${p.log_id} / window ${p.window_id}`,
+        icon: {
+          content: `
+            <div style="
+              width:14px;height:14px;border-radius:50%;
+              background:${markerColor(p.quality_label)};
+              border:2px solid white;
+              box-shadow:0 0 0 1px rgba(0,0,0,0.35);
+            "></div>
+          `
+        }
+      });
+
+      const info = new naver.maps.InfoWindow({
+        content: `
+          <div style="padding:10px;min-width:220px;line-height:1.45;">
+            <div><strong>${p.log_id}</strong></div>
+            <div>session: ${p.session_label}</div>
+            <div>window_id: ${p.window_id}</div>
+            <div>quality: ${p.quality_label}</div>
+            <div>fix_accuracy_median_m: ${p.fix_accuracy_median_m ?? 'NaN'}</div>
+            <div>cn0_mean: ${p.cn0_mean ?? 'NaN'}</div>
+            <div>lat,lng: ${p.lat.toFixed(6)}, ${p.lng.toFixed(6)}</div>
+          </div>
+        `
+      });
+
+      naver.maps.Event.addListener(marker, "click", function() {
+        info.open(map, marker);
+      });
+    });
+
+    if (points.length > 1) {
+      map.fitBounds(bounds);
+    }
+  </script>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}홈 | GNSS ML Dashboard{% endblock %}
+
+{% block content %}
+  <h2>프로젝트 개요</h2>
+  <p>GNSSLogger 기반 머신러닝/딥러닝 실험 대시보드입니다.</p>
+
+  <div class="card-grid">
+    <a class="card" href="{{ url_for('map_view') }}">
+      <h3>지도 시각화</h3>
+      <p>윈도우별 GNSS 품질 좌표 보기</p>
+    </a>
+
+    <a class="card" href="{{ url_for('model_compare') }}">
+      <h3>모델 비교</h3>
+      <p>LogReg, SVC, RF 비교 결과</p>
+    </a>
+
+    <a class="card" href="{{ url_for('session_summary') }}">
+      <h3>세션 요약</h3>
+      <p>session_label별 stable 비율 확인</p>
+    </a>
+  </div>
+{% endblock %}

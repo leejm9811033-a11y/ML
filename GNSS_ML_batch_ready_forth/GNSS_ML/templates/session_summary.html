@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}세션 요약{% endblock %}
+
+{% block content %}
+  <h2>session_label 요약</h2>
+
+  {% if rows %}
+  <table>
+    <thead>
+      <tr>
+        <th>session_label</th>
+        <th>n_windows</th>
+        <th>n_logs</th>
+        <th>stable_count</th>
+        <th>unstable_count</th>
+        <th>stable_ratio</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <td>{{ row.session_label }}</td>
+        <td>{{ row.n_windows }}</td>
+        <td>{{ row.n_logs }}</td>
+        <td>{{ row.stable_count }}</td>
+        <td>{{ row.unstable_count }}</td>
+        <td>{{ row.stable_ratio }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>quality_by_session_label.csv가 아직 없습니다.</p>
+  {% endif %}
+{% endblock %}

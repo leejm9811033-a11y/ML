@@ -1,0 +1,2 @@
+log_id,txt_file,rinex_file,session_label,device_position,cover_condition,motion,use_for_training,note
+20260320_open_hand_01,gnss_log_2026_03_20_10_58_17.txt,gnss_log_2026_03_20_10_58_17.26o,open_hand,hand,none,still,1,baseline sample collected at fixed location

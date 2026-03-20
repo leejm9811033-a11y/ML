@@ -1,0 +1,315 @@
+좋아. 지금부터는 **“로그를 모으는 단계”에서 “쓸모 있는 학습 데이터로 가공하는 단계”**로 넘어가면 돼.
+
+네 상황이 같은 위치에서 반복 측정이라는 점을 생각하면, 제일 좋은 가공 방향은 이거야:
+
+1. 목표를 먼저 하나 정하기
+
+지금 GNSS 데이터를 가공하는 목적은 보통 셋 중 하나야.
+
+첫째, 품질 분류
+
+이 윈도우가 stable인가 unstable인가
+
+둘째, 오차 크기 예측
+
+이 윈도우의 위치가 기준점에서 몇 m 정도 벗어나는가
+
+셋째, 조건 비교
+
+open_hand, pocket, covered 중 뭐가 더 안정적인가
+
+지금 네 프로젝트는 1 + 3으로 시작하고, 그다음 2로 가는 게 가장 좋다.
+
+2. 지금 데이터에서 바로 가공하면 좋은 것
+
+현재 이미 있는 값:
+
+latitude_mean, longitude_mean
+
+visible_sat_count
+
+used_sat_count
+
+cn0_mean
+
+strongest4_cn0_mean
+
+valid_measurements
+
+quality_label
+
+여기서 다음으로 꼭 추가하면 좋은 가공값은 **“기준점 기준 오차”**야.
+
+추천 1: 기준점(reference point) 만들기
+
+같은 위치에서 측정했으니까,
+한 세션의 안정적인 좌표들을 기준으로 대표 좌표 1개를 만들 수 있어.
+
+예를 들면:
+
+가장 안정적이었던 open_hand 세션의 stable 구간만 모아서
+
+그 lat/lng 중앙값을 reference_lat, reference_lng로 정함
+
+그다음 각 윈도우마다:
+
+error_to_ref_m
+
+bearing_to_ref
+
+is_far_from_ref
+
+이런 걸 계산하면 좋아.
+
+이게 아주 중요해.
+왜냐면 이때부터는 단순히 stable/unstable 말고,
+**“실제로 위치가 얼마나 틀렸는가”**를 다룰 수 있게 되거든.
+
+3. 같은 위치 실험에서 좋은 feature 가공
+
+같은 위치라면 핵심은 **“흔들림”과 “신호 품질”**이야.
+
+위치 흔들림 계열
+
+윈도우마다 이런 걸 만들면 좋다.
+
+error_to_ref_m: 기준점까지 거리
+
+lat_std, lng_std: 윈도우 안 위경도 표준편차
+
+horizontal_spread_m: 점들이 얼마나 퍼졌는지
+
+max_jump_m: 윈도우 내 최대 점프
+
+mean_jump_m: 평균 점프
+
+path_length_m: 같은 자리인데 내부적으로 얼마나 돌아다녔는지
+
+신호 품질 계열
+
+cn0_median
+
+cn0_min
+
+cn0_max
+
+strongest1_cn0
+
+strongest4_cn0_mean
+
+visible_used_ratio = used / visible
+
+valid_ratio = valid_measurements / total_measurements
+
+시간 안정화 계열
+
+측정 시작 직후는 흔들릴 수 있으니까:
+
+elapsed_sec_from_start
+
+is_warmup_period
+
+window_order_ratio
+
+이런 것도 좋다.
+
+즉,
+“처음 30초는 불안정한가?”
+같은 것도 배울 수 있게 된다.
+
+4. 라벨도 조금 더 좋게 바꾸자
+
+지금은 임시 라벨이 이런 느낌이잖아.
+
+fix accuracy
+
+pos jump
+
+이건 시작용으론 좋았어.
+근데 이제는 이렇게 나누는 게 더 좋아.
+
+방법 A: 이진 분류
+
+stable
+
+unstable
+
+방법 B: 3단계 품질 라벨
+
+stable
+
+degraded
+
+failed
+
+예:
+
+error_to_ref_m <= 5 → stable
+
+5 < error_to_ref_m <= 15 → degraded
+
+> 15 → failed
+
+이렇게 가면 프로젝트가 훨씬 연구답다.
+
+5. 지금 제일 추천하는 가공 방향
+
+내가 보기엔 지금 바로 제일 좋은 건:
+
+단계 1
+
+기준점 기반 오차 컬럼 추가
+
+reference_lat
+
+reference_lng
+
+error_to_ref_m
+
+단계 2
+
+세션 요약 테이블 만들기
+각 log_id마다:
+
+평균 오차
+
+최대 오차
+
+stable 비율
+
+평균 CN0
+
+위성 수 평균
+
+단계 3
+
+모델 목표 2개로 분리
+
+분류: stable vs unstable
+
+회귀: error_to_ref_m 예측
+
+이렇게 하면
+하나의 GNSS 프로젝트 안에서
+
+classification
+
+regression
+둘 다 경험할 수 있어.
+
+6. 지금 당장 추가하면 좋은 파일
+
+앞으로 이 2개를 새로 만들면 좋아.
+
+scripts/build_reference_features.py
+
+역할:
+
+stable한 좌표들로 reference point 계산
+
+각 윈도우에 error_to_ref_m 추가
+
+processed/gnss_features_with_ref.csv 저장
+
+scripts/compare_gnss_regressors.py
+
+역할:
+
+error_to_ref_m를 예측하는 회귀 모델 비교
+
+Linear Regression
+
+Random Forest Regressor
+
+XGBoost 계열은 나중에
+
+7. 지금 데이터로 할 수 있는 실험
+
+지금 같은 구조에서 할 수 있는 실험은 꽤 많아.
+
+분류 실험
+
+입력:
+
+위성 수
+
+CN0
+
+valid_measurements
+
+출력:
+
+stable / unstable
+
+회귀 실험
+
+입력:
+
+위성 수
+
+CN0
+
+valid_measurements
+
+출력:
+
+error_to_ref_m
+
+조건 비교 실험
+
+입력:
+
+session_label
+
+출력:
+
+stable_ratio
+
+mean_error_to_ref_m
+
+나중 딥러닝 실험
+
+윈도우 하나씩이 아니라,
+연속 5개 윈도우 시퀀스를 넣어서
+다음 윈도우 품질을 예측할 수도 있어.
+
+예:
+
+LSTM
+
+1D CNN
+
+8. 네 프로젝트에 제일 어울리는 다음 한 단계
+
+지금은 이게 제일 좋다.
+
+“기준점 기반 오차 컬럼을 만들고, 분류 + 회귀를 둘 다 해보는 것”
+
+왜 좋냐면:
+
+같은 위치 측정이라는 조건에 딱 맞고
+
+위치 데이터를 가장 자연스럽게 활용하고
+
+머신러닝 프로젝트로도 훨씬 설득력 있어지기 때문이야
+
+9. 한 줄 정리
+
+지금 측정한 GNSS는 그냥 놔두기보다
+기준점 대비 오차, 흔들림, 신호 품질, 시간 안정화 정보로 가공하는 게 가장 좋다.
+
+다음으로는
+reference point 생성 + error_to_ref_m 추가 스크립트를 만드는 게 정답이야.
+
+
+
+
+
+
+
+
+
+
+
+
+데이터를 계속 모으면 과적합을 줄일 수 있다.

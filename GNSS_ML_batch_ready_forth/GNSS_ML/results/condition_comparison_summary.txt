@@ -1,0 +1,18 @@
+GNSSLogger 품질 라벨링 및 조건 비교 요약
+- 전체 윈도우 수: 61
+- quality_label 분포: {'unstable': 44, 'stable': 17}
+- session_label 종류 수: 1
+
+[라벨 규칙]
+- stable 조건: fix_accuracy_median_m <= 8.0m AND pos_jump_mean_m <= 10.0m
+
+[session_label 기준 비교]
+- 가장 안정적인 session: open_hand (stable_ratio=0.279, n_windows=61)
+- 가장 불안정한 session: open_hand (stable_ratio=0.279, n_windows=61)
+
+[condition_key 상위 요약]
+- open_hand | pos=hand | cover=none | motion=still: stable_ratio=0.279, mean_fix_accuracy_m=14.78, mean_cn0=21.78
+
+[주의]
+- quality_label은 아직 임시 규칙 기반 라벨이다.
+- session_label은 실험자가 부여한 조건 라벨이므로, manifest.csv를 일관되게 작성해야 비교가 의미 있다.

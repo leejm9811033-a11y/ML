@@ -1,0 +1,282 @@
+[
+  {
+    "log_id": "20260320_open_hand_01",
+    "session_label": "open_hand",
+    "window_id": 0,
+    "quality_label": "unstable",
+    "fix_accuracy_median_m": 152.55103,
+    "cn0_mean": 22.614285605294363,
+    "lat": 37.4989572773,
+    "lng": 127.033014195
+  },
+  {
+    "log_id": "20260320_open_hand_01",
+    "session_label": "open_hand",
+    "window_id": 28,
+    "quality_label": "unstable",
+    "fix_accuracy_median_m": 1.7857143,
+    "cn0_mean": 22.03125011920929,
+    "lat": 37.4994596047,
+    "lng": 127.0320611726
+  },
+  {
+    "log_id": "20260320_open_hand_01",
+    "session_label": "open_hand",
+    "window_id": 29,
+    "quality_label": "stable",
+    "fix_accuracy_median_m": 1.0204082,
+    "cn0_mean": 21.97619047619048,
+    "lat": 37.4994596047,
+    "lng": 127.0320611726
+  },
+  {
+    "log_id": "20260320_open_hand_01",
+    "session_label": "open_hand",
+    "window_id": 30,
+    "quality_label": "stable",
+    "fix_accuracy_median_m": 0.5102041,
+    "cn0_mean": 21.399107192243846,
+    "lat": 37.4994596047,
+    "lng": 127.0320611726
+  },
+  {
+    "log_id": "20260320_open_hand_01",
+    "session_label": "open_hand",
+    "window_id": 31,
+    "quality_label": "stable",
+    "fix_accuracy_median_m": 0.5102041,
+    "cn0_mean": 21.12333332909478,
+    "lat": 37.4994596047,
+    "lng": 127.0320611726
+  },
+  {
+    "log_id": "20260320_open_hand_01",
+    "session_label": "open_hand",
+    "window_id": 32,
+    "quality_label": "stable",
+    "fix_accuracy_median_m": 0.5102041,
+    "cn0_mean": 20.8933334350586,
+    "lat": 37.4994596047,
+    "lng": 127.0320611726
+  },
+  {
+    "log_id": "20260320_open_hand_01",
+    "session_label": "open_hand",
+    "window_id": 33,
+    "quality_label": "stable",
+    "fix_accuracy_median_m": 2.0408163,
+    "cn0_mean": 20.480000019073486,
+    "lat": 37.4994323635,
+    "lng": 127.0320423972
+  },
+  {
+    "log_id": "20260320_open_hand_01",
+    "session_label": "open_hand",
+    "window_id": 34,
+    "quality_label": "unstable",
+    "fix_accuracy_median_m": 8.163265599999999,
+    "cn0_mean": 20.96666675143772,
+    "lat": 37.49942716675,
+    "lng": 127.03203380575
+  },
+  {
+    "log_id": "20260320_open_hand_01",
+    "session_label": "open_hand",
+    "window_id": 35,
+    "quality_label": "unstable",
+    "fix_accuracy_median_m": 18.87755,
+    "cn0_mean": 21.4420000076294,
+    "lat": 37.49943911096,
+    "lng": 127.03202467782
+  },
+  {
+    "log_id": "20260320_open_hand_01",
+    "session_label": "open_hand",
+    "window_id": 36,
+    "quality_label": "unstable",
+    "fix_accuracy_median_m": 19.387754,
+    "cn0_mean": 21.72531314271869,
+    "lat": 37.49947134778,
+    "lng": 127.03203770332
+  },
+  {
+    "log_id": "20260320_open_hand_01",
+    "session_label": "open_hand",
+    "window_id": 37,
+    "quality_label": "stable",
+    "fix_accuracy_median_m": 1.0204082,
+    "cn0_mean": 21.493999862670897,
+    "lat": 37.4994683219,
+    "lng": 127.0320340991
+  },
+  {
+    "log_id": "20260320_open_hand_01",
+    "session_label": "open_hand",
+    "window_id": 38,
+    "quality_label": "stable",
+    "fix_accuracy_median_m": 0.5102041,
+    "cn0_mean": 21.387555419074165,
+    "lat": 37.4994683219,
+    "lng": 127.0320340991
+  },
+  {
+    "log_id": "20260320_open_hand_01",
+    "session_label": "open_hand",
+    "window_id": 39,
+    "quality_label": "stable",
+    "fix_accuracy_median_m": 0.5102041,
+    "cn0_mean": 21.6461804178026,
+    "lat": 37.4994683219,
+    "lng": 127.0320340991
+  },
+  {
+    "log_id": "20260320_open_hand_01",
+    "session_label": "open_hand",
+    "window_id": 40,
+    "quality_label": "stable",
+    "fix_accuracy_median_m": 0.5102041,
+    "cn0_mean": 21.62222237057156,
+    "lat": 37.4994683219,
+    "lng": 127.0320340991
+  },
+  {
+    "log_id": "20260320_open_hand_01",
+    "session_label": "open_hand",
+    "window_id": 41,
+    "quality_label": "stable",
+    "fix_accuracy_median_m": 0.5102041,
+    "cn0_mean": 21.630555629730225,
+    "lat": 37.4994683219,
+    "lng": 127.0320340991
+  },
+  {
+    "log_id": "20260320_open_hand_01",
+    "session_label": "open_hand",
+    "window_id": 42,
+    "quality_label": "stable",
+    "fix_accuracy_median_m": 0.5102041,
+    "cn0_mean": 21.52777769300673,
+    "lat": 37.4994683219,
+    "lng": 127.0320340991
+  },
+  {
+    "log_id": "20260320_open_hand_01",
+    "session_label": "open_hand",
+    "window_id": 43,
+    "quality_label": "stable",
+    "fix_accuracy_median_m": 0.5102041,
+    "cn0_mean": 21.35236358642578,
+    "lat": 37.4994683219,
+    "lng": 127.0320340991
+  },
+  {
+    "log_id": "20260320_open_hand_01",
+    "session_label": "open_hand",
+    "window_id": 44,
+    "quality_label": "stable",
+    "fix_accuracy_median_m": 0.5102041,
+    "cn0_mean": 20.9974545288086,
+    "lat": 37.4994683219,
+    "lng": 127.0320340991
+  },
+  {
+    "log_id": "20260320_open_hand_01",
+    "session_label": "open_hand",
+    "window_id": 45,
+    "quality_label": "stable",
+    "fix_accuracy_median_m": 0.5102041,
+    "cn0_mean": 21.187777865374528,
+    "lat": 37.4994683219,
+    "lng": 127.03203409910002
+  },
+  {
+    "log_id": "20260320_open_hand_01",
+    "session_label": "open_hand",
+    "window_id": 46,
+    "quality_label": "stable",
+    "fix_accuracy_median_m": 4.0816326,
+    "cn0_mean": 21.113611136542424,
+    "lat": 37.49946514518,
+    "lng": 127.03203418292
+  },
+  {
+    "log_id": "20260320_open_hand_01",
+    "session_label": "open_hand",
+    "window_id": 47,
+    "quality_label": "unstable",
+    "fix_accuracy_median_m": 20.153061,
+    "cn0_mean": 21.425892787320272,
+    "lat": 37.499455068025,
+    "lng": 127.03202117
+  },
+  {
+    "log_id": "20260320_open_hand_01",
+    "session_label": "open_hand",
+    "window_id": 48,
+    "quality_label": "unstable",
+    "fix_accuracy_median_m": 19.897959,
+    "cn0_mean": 21.124166780047947,
+    "lat": 37.49946503622,
+    "lng": 127.03202392346
+  },
+  {
+    "log_id": "20260320_open_hand_01",
+    "session_label": "open_hand",
+    "window_id": 49,
+    "quality_label": "unstable",
+    "fix_accuracy_median_m": 23.979591,
+    "cn0_mean": 20.911110983954536,
+    "lat": 37.4995040707,
+    "lng": 127.0320464205
+  },
+  {
+    "log_id": "20260320_open_hand_01",
+    "session_label": "open_hand",
+    "window_id": 62,
+    "quality_label": "unstable",
+    "fix_accuracy_median_m": 27.040817,
+    "cn0_mean": 21.5285712650844,
+    "lat": 37.4994263286,
+    "lng": 127.0318142418
+  },
+  {
+    "log_id": "20260320_open_hand_01",
+    "session_label": "open_hand",
+    "window_id": 63,
+    "quality_label": "stable",
+    "fix_accuracy_median_m": 2.0408163,
+    "cn0_mean": 21.15142854054769,
+    "lat": 37.4994503176,
+    "lng": 127.03176093288
+  },
+  {
+    "log_id": "20260320_open_hand_01",
+    "session_label": "open_hand",
+    "window_id": 64,
+    "quality_label": "stable",
+    "fix_accuracy_median_m": 1.0204082,
+    "cn0_mean": 21.286666679382325,
+    "lat": 37.49944897648,
+    "lng": 127.03176324632
+  },
+  {
+    "log_id": "20260320_open_hand_01",
+    "session_label": "open_hand",
+    "window_id": 65,
+    "quality_label": "unstable",
+    "fix_accuracy_median_m": 19.3877545,
+    "cn0_mean": 21.05757580381451,
+    "lat": 37.4994933524,
+    "lng": 127.0317958435
+  },
+  {
+    "log_id": "20260320_open_hand_02",
+    "session_label": "open_hand",
+    "window_id": 0,
+    "quality_label": "unstable",
+    "fix_accuracy_median_m": 85.71429,
+    "cn0_mean": 22.56000022888184,
+    "lat": 37.4995898595,
+    "lng": 127.0321250428
+  }
+]
